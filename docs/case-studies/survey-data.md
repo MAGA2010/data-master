@@ -21,6 +21,12 @@ data-master analyze examples/survey/survey_responses.csv \
 - [Audit verdict](../../examples/survey/outputs/audit/final_audit.md)
 - [Cleaning plan](../../examples/survey/outputs/cleaning_plan.json)
 
+The command declares the unit, the grouping column and the outcome, so the
+comparison is confirmatory and the committed audit reads SUBMISSION-READY.
+The run ledger that proves those declarations is not committed, so re-auditing
+the artifacts by hand reports the scope as unverifiable; see
+[Auditing a run outside the pipeline](../VALIDATION.md#auditing-a-run-outside-the-pipeline).
+
 ## What the pipeline decided on its own
 
 - `minutes_spent` converted to numeric, and its Kruskal-Wallis comparison

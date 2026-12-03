@@ -99,5 +99,6 @@
   "dtype_manifest_path": "D:\\数据处理 skill\\examples\\repeated_measures\\outputs\\cleaned\\cleaning_run.json",
   "n_columns_typed_from_manifest": 4,
   "read_mode": "text"
- }
+ },
+ "analysis_scope": "confirmatory"
 }

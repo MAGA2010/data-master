@@ -25,6 +25,16 @@
     "note": "every unit belongs to exactly one group; multiple rows per unit are replicates, and the primary analysis is run on per-unit means",
     "primary_analysis": "per-unit means (mean aggregation disclosed); n below is the number of units, not rows"
   },
+  "analysis_question": {
+    "scope": "confirmatory",
+    "confirmatory_ready": true,
+    "selection": {
+      "group": "user",
+      "outcomes": "user",
+      "independent_unit": "user"
+    },
+    "missing_declarations": []
+  },
   "tests": [
     {
       "outcome": "response",

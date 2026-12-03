@@ -39,12 +39,14 @@ jobs:
           python tests/test_string_hygiene.py
           python tests/test_sqlite_input.py
 
-      - name: HTML export, date-number ambiguity and survey case suites
+      - name: HTML export, ambiguity, survey, time-series and scope suites
         if: matrix.python == '3.13'
         run: |
           python tests/test_html_export.py
           python tests/test_date_number_ambiguity.py
           python tests/test_survey_case.py
+          python tests/test_timeseries_holds.py
+          python tests/test_scope_provenance.py
 
       - name: Installed wheel outside the checkout
         if: matrix.python == '3.13'

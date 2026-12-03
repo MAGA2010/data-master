@@ -1,6 +1,6 @@
 {
   "title": "Date-versus-number ambiguity",
-  "generated": "2026-11-01 18:30 中国标准时间",
+  "generated": "2026-12-03 02:05 太平洋标准时间(墨西哥)",
   "template": "nature",
   "verdict": "NOT SUBMISSION-READY",
   "gates": [
@@ -8,11 +8,12 @@
       "gate": 1,
       "name": "n explicit and unit-defined",
       "status": "FAIL",
-      "evidence": "n is recorded per outcome (e.g. n=48) and per group, but the independent unit is not declared in the input.",
+      "evidence": "n=48 is recorded per outcome and per group, but the independent unit or question specification is incomplete.",
       "issues": [
-        "independent unit not declared: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption"
+        "independent unit not declared: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption",
+        "analysis question is exploratory; confirmatory declarations are missing: group, outcomes, independent_unit"
       ],
-      "fix": "pass --unit-key with what one row represents, or record it in the run manifest; the report already marks this AUTHOR_INPUT_NEEDED."
+      "fix": "re-run with --unit-key, --group, and --outcomes explicitly declared; the report already marks incomplete selections as exploratory."
     },
     {
       "gate": 2,
@@ -58,7 +59,7 @@
       "gate": 7,
       "name": "no association-to-mechanism upgrade",
       "status": "PASS",
-      "evidence": "no forbidden construction appears outside a disclaimer (11 patterns checked across 315 lines).",
+      "evidence": "no forbidden construction appears outside a disclaimer (11 patterns checked across 327 lines).",
       "issues": [],
       "fix": ""
     },
@@ -80,7 +81,7 @@
     {
       "check": "at least one caveat",
       "status": "PASS",
-      "detail": "1 caveat(s)"
+      "detail": "2 caveat(s)"
     },
     {
       "check": "figure title / caption / body",
@@ -95,7 +96,7 @@
     {
       "check": "PDF delivered",
       "status": "PASS",
-      "detail": "backend reportlab, 171285 bytes"
+      "detail": "backend reportlab, 176482 bytes"
     },
     {
       "check": "writer self-audit",
@@ -179,15 +180,16 @@
       "gate": 1,
       "name": "n explicit and unit-defined",
       "status": "FAIL",
-      "evidence": "n is recorded per outcome (e.g. n=48) and per group, but the independent unit is not declared in the input.",
+      "evidence": "n=48 is recorded per outcome and per group, but the independent unit or question specification is incomplete.",
       "issues": [
-        "independent unit not declared: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption"
+        "independent unit not declared: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption",
+        "analysis question is exploratory; confirmatory declarations are missing: group, outcomes, independent_unit"
       ],
-      "fix": "pass --unit-key with what one row represents, or record it in the run manifest; the report already marks this AUTHOR_INPUT_NEEDED."
+      "fix": "re-run with --unit-key, --group, and --outcomes explicitly declared; the report already marks incomplete selections as exploratory."
     }
   ],
   "blocking": [
-    "Gate 1 (n explicit and unit-defined): independent unit not declared: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption"
+    "Gate 1 (n explicit and unit-defined): independent unit not declared: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption; analysis question is exploratory; confirmatory declarations are missing: group, outcomes, independent_unit"
   ],
   "relaxed_gates": [],
   "n_pass": 6,

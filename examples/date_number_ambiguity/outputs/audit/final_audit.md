@@ -1,11 +1,11 @@
 # Final audit -- Date-versus-number ambiguity
 
-_Generated 2026-11-01 18:30 中国标准时间 by scripts/final_audit.py from the artifacts on disk. This audit reads the report; it does not trust it._
+_Generated 2026-12-03 02:05 太平洋标准时间(墨西哥) by scripts/final_audit.py from the artifacts on disk. This audit reads the report; it does not trust it._
 
 **Verdict: NOT SUBMISSION-READY**
 
 Blocking issues:
-- Gate 1 (n explicit and unit-defined): independent unit not declared: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption
+- Gate 1 (n explicit and unit-defined): independent unit not declared: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption; analysis question is exploratory; confirmatory declarations are missing: group, outcomes, independent_unit
 
 | Gate | Name | Status |
 |---|---|---|
@@ -20,10 +20,11 @@ Blocking issues:
 
 ## Gate 1 -- n explicit and unit-defined   [FAIL]
 
-- **Evidence**: n is recorded per outcome (e.g. n=48) and per group, but the independent unit is not declared in the input.
+- **Evidence**: n=48 is recorded per outcome and per group, but the independent unit or question specification is incomplete.
 - **Issues**:
   - independent unit not declared: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption
-- **Fix**: pass --unit-key with what one row represents, or record it in the run manifest; the report already marks this AUTHOR_INPUT_NEEDED.
+  - analysis question is exploratory; confirmatory declarations are missing: group, outcomes, independent_unit
+- **Fix**: re-run with --unit-key, --group, and --outcomes explicitly declared; the report already marks incomplete selections as exploratory.
 
 ## Gate 2 -- missing data mechanism declared   [PASS]
 
@@ -47,7 +48,7 @@ Blocking issues:
 
 ## Gate 7 -- no association-to-mechanism upgrade   [PASS]
 
-- **Evidence**: no forbidden construction appears outside a disclaimer (11 patterns checked across 315 lines).
+- **Evidence**: no forbidden construction appears outside a disclaimer (11 patterns checked across 327 lines).
 
 ## Gate 8 -- unknowns flagged   [PASS]
 
@@ -58,10 +59,10 @@ Blocking issues:
 | Check | Status | Detail |
 |---|---|---|
 | required sections | **PASS** | all 10 required sections present |
-| at least one caveat | **PASS** | 1 caveat(s) |
+| at least one caveat | **PASS** | 2 caveat(s) |
 | figure title / caption / body | **PASS** | all 2 figure(s) carry title, caption and a three-part body |
 | number provenance | **PASS** | 5 registered claim(s) in report_build.json |
-| PDF delivered | **PASS** | backend reportlab, 171285 bytes |
+| PDF delivered | **PASS** | backend reportlab, 176482 bytes |
 | writer self-audit | **PASS** | 0 forbidden phrases in the writer's own scan |
 
 ## Journal routing
@@ -88,4 +89,4 @@ Blocking issues:
 
 ## What must change before this is submitted
 
-1. **Gate 1 (n explicit and unit-defined)** -- pass --unit-key with what one row represents, or record it in the run manifest; the report already marks this AUTHOR_INPUT_NEEDED.
+1. **Gate 1 (n explicit and unit-defined)** -- re-run with --unit-key, --group, and --outcomes explicitly declared; the report already marks incomplete selections as exploratory.

@@ -1,6 +1,6 @@
 # Date-versus-number ambiguity -- Statistical Report
 
-> **Template**: nature | **Generated**: 2026-11-01 18:30 中国标准时间 | **Pipeline**: data-master
+> **Template**: nature | **Generated**: 2026-12-03 02:05 太平洋标准时间(墨西哥) | **Pipeline**: data-master
 > **Raw input**: `session_export.csv` (sha256 `62619a7e5b45c756...`) | **Analysed file**: `cleaned.csv`
 > **Rows**: 48 raw -> 48 analysed | **Columns**: 3 | **Modality**: tabular
 > **Independent unit**: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption
@@ -9,6 +9,8 @@
 ## Executive summary
 
 **Setup.** 48 rows and 3 columns reached the analysis, of which 1 are numeric measurements, compared across 8 levels of `subject_id` (P001, P002, P003, P004, P005, P006, P007, P008).
+
+**Analysis scope: EXPLORATORY — NOT CONFIRMATORY.** Some required declarations are missing (group, outcomes, independent_unit). The comparisons and their p values are screening results. Declare the independent unit, group, and outcomes in `answers.template.json` before using them as confirmatory evidence.
 
 **The conflict.** The raw file was not safe to analyse as it stood: 1 conversion(s) were withheld rather than guessed at.
 
@@ -22,9 +24,13 @@
 - **Routing**: modality `tabular`; 3 columns profiled.
 - **Grouping variable**: `subject_id`, which the router scored highest among the columns able to form groups (score 0.244, balance 0.95 as entropy normalised by log of the level count). Grouping by a column with a single level would have returned one group compared with itself and a confident, meaningless zero.
 - **Row meaning**: the router suggests `row`; that is a heuristic, and the real answer is an open question below.
+- **Analysis scope**: EXPLORATORY, not confirmatory; the following declarations are incomplete: group, outcomes, independent_unit.
 - **Pre-registration**: AUTHOR_INPUT_NEEDED. Nothing in the input says whether these analyses were planned in advance, and the outcome columns were chosen after the data were seen.
 
 ## 2. Methods
+
+**Question selection.** Scope: **EXPLORATORY**. Selection sources: group: automatic, outcomes: automatic, independent_unit: missing.
+These results are exploratory screens. The independent unit, group, and outcomes must all be declared before the comparisons can be treated as confirmatory.
 
 ### 2.1 Cleaning
 
@@ -137,6 +143,10 @@ Each pairwise family is corrected separately, so these p values answer a narrowe
 - *Limits*: the causal reading of every group difference, and the width of every interval
 - *Status*: AUTHOR_INPUT_NEEDED: what one row represents
 
+**C2. exploratory question.** This comparison is an exploratory screen, not a confirmatory analysis (automatic selection used for group, outcomes; the independent unit was not declared). Its p values and intervals must not be presented as confirmatory evidence until the unit, grouping column, and outcome columns are declared.
+- *Limits*: the confirmatory interpretation of every comparison and correlation
+- *Status*: AUTHOR_INPUT_NEEDED: declare unit, group, and outcomes
+
 ## 6. Reproducibility
 
 Every number above is traceable to a script. Nothing in this report was typed by hand.
@@ -148,9 +158,9 @@ Every number above is traceable to a script. Nothing in this report was typed by
 | Clean | scripts/execute_cleaning.py | cleaned/cleaned.csv | 45480b1e8fbbdd69 |
 | Validate | scripts/validate_clean.py | cleaned/validation.json | dab8826b466b2eb9 |
 | Describe | scripts/stats_descriptive.py | analysis/descriptive.json | 3f5ae5fd2893a30b |
-| Infer | scripts/stats_inferential.py | analysis/inferential.json | 8534bb3195811648 |
-| Decide figures | scripts/chart_decision.py | analysis/chart_decisions.json | cf7926c752cfd697 |
-| Render figures | scripts/render_chart.py | charts/*.png | 55cc00232d60ba09 |
+| Infer | scripts/stats_inferential.py | analysis/inferential.json | 8f8867bf40cc8dc3 |
+| Decide figures | scripts/chart_decision.py | analysis/chart_decisions.json | 09d4ea771587740d |
+| Render figures | scripts/render_chart.py | charts/*.png | cde5c96b5592eba8 |
 | Assemble | scripts/assemble_report.py | report.md / report.pdf | self-referential -- see report_build.json |
 
 
@@ -158,7 +168,7 @@ A document cannot contain its own hash, so the hash of `report.md` and `report.p
 
 - **Interpreter**: Python 3.13.15 on Windows-11-10.0.26200-SP0
 - **Libraries**: numpy 2.4.6, pandas 3.0.3, scipy 1.18.1
-- **Pipeline code**: data-master commit `289135cf7a90` (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.
+- **Pipeline code**: data-master commit `af2f072b4ce9` (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.
 - **Random seeds**: 42 -- every resampling interval is seeded, so it reproduces exactly.
 - **Columns any operation was permitted to touch**: `latency_s`
 
@@ -181,18 +191,18 @@ Each figure carries one argument and its title states that argument as a finding
 - **Chart alternatives rejected**: one histogram per variable as separate figures -- same argument repeated; the reader has to re-read the framing each time; box plot only -- understates the tail, which is precisely what decides the test choice
 - **Source**: `scripts/chart_decision.py` -> `charts/fig01_distribution_panel.png` rendered by `scripts/render_chart.py`, 58,844 bytes, ink ratio 0.3496
 
-### Figure 2 -- 1 of 1 measured outcomes differ across subject_id after correction for multiple comparisons
+### Figure 2 -- Exploratory screen: 1 of 1 measured outcomes differ across subject_id after correction for multiple comparisons
 
-*Mean of each outcome by subject_id with 95% confidence intervals, P001, P002, P003, P004, P005, P006, P007, P008. one-way ANOVA. Raw p values are BH-corrected across a family of 1 outcomes.*
+*Exploratory comparison; not confirmatory until the independent unit, grouping column, and outcomes are declared. Mean of each outcome by subject_id with 95% confidence intervals, P001, P002, P003, P004, P005, P006, P007, P008. one-way ANOVA. Raw p values are BH-corrected across a family of 1 outcomes.*
 
-![Figure 2: 1 of 1 measured outcomes differ across subject_id after correction for multiple comparisons](charts/fig02_small_multiples_ci.png)
+![Figure 2: Exploratory screen: 1 of 1 measured outcomes differ across subject_id after correction for multiple comparisons](charts/fig02_small_multiples_ci.png)
 
 - **What it shows**: latency_s differs across subject_id by omega squared = 0.868 (95% CI 0.843 to 0.930), BH-adjusted p = 3.515e-17.
 - **How to read it**: Every tested outcome separates the groups.
 - **What follows**: Carry the effect sizes forward, not the p values: a difference that is real can still be too small to matter.
 - **Uncertainty shown**: 95% confidence intervals on every group mean
 - **Chart alternatives rejected**: pie chart -- group means are not parts of a whole; 3D bar chart -- the third dimension encodes nothing; radar chart -- angle and area are hard to compare and imply the axes are commensurate
-- **Source**: `scripts/chart_decision.py` -> `charts/fig02_small_multiples_ci.png` rendered by `scripts/render_chart.py`, 69,190 bytes, ink ratio 0.2037
+- **Source**: `scripts/chart_decision.py` -> `charts/fig02_small_multiples_ci.png` rendered by `scripts/render_chart.py`, 70,099 bytes, ink ratio 0.1905
 
 ## 8. Figure specifications
 
@@ -292,16 +302,18 @@ Only the basename of each artifact and script is shown here; the full path, the 
 
 ## Appendix B. Open questions the data cannot answer
 
-3 questions must be answered by someone who knows how the data were collected. They are listed with the consequence of leaving them unanswered, because an unanswered question that carries no stated cost is one nobody will prioritise.
+5 questions must be answered by someone who knows how the data were collected. They are listed with the consequence of leaving them unanswered, because an unanswered question that carries no stated cost is one nobody will prioritise.
 
 | # | Question | Why it matters | Cost of leaving it open |
 |---|---|---|---|
 | 1 | What does one row represent? | Every interval in this report is conditional on one row being one independent observation. If a row pools replicates, subjects, sites or runs, the effective n is smaller than the row count and every interval is too narrow. | HIGH -- rescales every interval in the report |
-| 2 | Were these outcomes chosen in advance? | Nothing in the input records a pre-specified analysis plan, and the outcome family was assembled from the columns present. Without that, the family-size correction controls multiplicity within this report but cannot address selection across reports. | HIGH -- determines whether the correction is the right one |
-| 3 | How should `coerce_numeric_or_date` on `session_stamp` be resolved? | every value parses both as an integer and as a date (e.g. '20240115'), and the file does not record which one was meant. Reading a study's dates as integers is the kind of error that survives every later check | MEDIUM -- the pipeline stopped at this decision instead of guessing |
+| 2 | Which grouping column defines the question of interest? | An automatic candidate may be useful for exploration, but only the study question can identify the comparison that should be primary. | HIGH -- determines which comparisons belong in the primary analysis |
+| 3 | Which outcome column or columns were selected for this question? | The exploratory run selected outcome columns automatically. Name the outcomes that define the intended comparison. | HIGH -- determines the outcome family and multiplicity correction |
+| 4 | Were these outcomes chosen in advance? | Nothing in the input records a pre-specified analysis plan, and the outcome family was assembled from the columns present. Without that, the family-size correction controls multiplicity within this report but cannot address selection across reports. | HIGH -- determines whether the correction is the right one |
+| 5 | How should `coerce_numeric_or_date` on `session_stamp` be resolved? | every value parses both as an integer and as a date (e.g. '20240115'), and the file does not record which one was meant. Reading a study's dates as integers is the kind of error that survives every later check | MEDIUM -- the pipeline stopped at this decision instead of guessing |
 
 
-Of these, 1 are already reflected as caveats in section 5.
+Of these, 2 are already reflected as caveats in section 5.
 
 ### What this report does not claim
 
@@ -312,4 +324,4 @@ Of these, 1 are already reflected as caveats in section 5.
 
 ---
 
-*End of report. Generated 2026-11-01 18:30 中国标准时间 by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in `report_build.json`; the gate verdict, including anything that failed, is in `audit/final_audit.md`.*
+*End of report. Generated 2026-12-03 02:05 太平洋标准时间(墨西哥) by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in `report_build.json`; the gate verdict, including anything that failed, is in `audit/final_audit.md`.*

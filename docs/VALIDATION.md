@@ -9,6 +9,10 @@ python tests/test_pipeline_integrity.py
 python tests/test_html_export.py
 python tests/test_date_number_ambiguity.py
 python tests/test_survey_case.py
+python tests/test_timeseries_holds.py
+python tests/test_string_hygiene.py
+python tests/test_sqlite_input.py
+python tests/test_scope_provenance.py
 python tests/test_distribution.py
 npm test
 python -X utf8 "$CODEX_HOME/skills/.system/skill-creator/scripts/quick_validate.py" .
@@ -23,6 +27,8 @@ python scripts/package_skill.py --out dist/data-master-0.3.0.skill
 | HTML export | Self-contained `report.html` derived from `report.md`, source hash stamped into the file, altered/missing export fails verification | Rendering fidelity of the Markdown subset the reports use, not arbitrary Markdown |
 | Date-number ambiguity | The `coerce_numeric_or_date` hold fires with evidence, automatic cleaning preserves the values, one answers-file resolution converts through the audited path | One 8-digit fixture shape (YYYYMMDD); other ambiguity shapes are untested |
 | Survey case | Zero-padded identifiers stay text, -999 codes surface as an impossible-value hold, labels survive unencoded, blanks stay missing | One synthetic fixture; no real survey instrument semantics |
+| Time-series holds | A timestamp column that never spans two instants is refused with that reason; a too-short numeric series is refused with the sample-size fact | Two refusal shapes; irregular-but-estimable sampling is not covered |
+| Scope provenance | Gate 1 rejects an edited scope claim with and without the run ledger; a genuine run shared without its ledger is reported as unverifiable; the answers template exists for a clean exploratory run and upgrades the scope when filled | One fixture; does not model a ledger that is itself rewritten |
 | Distribution | Build a wheel, install into a venv, invoke the actual console command outside the checkout, run the bundled demo, verify and resume | Scientific dependencies are inherited from the test environment; this does not test clean dependency resolution |
 | npm launcher | Pack and install the actual tarball outside the checkout, execute through npm, run the demo and verify/resume; check argument forwarding and setup failure recovery | Integration uses an existing Python environment; setup orchestration is tested without downloading the scientific stack |
 | Skill distribution | Install through both entry points, refuse overwrite, build a deterministic `.skill` archive and validate required resources | Does not test behavior in every Agent Skills-compatible client |
@@ -53,6 +59,33 @@ installation hooks; explicit `data-master setup` owns its isolated environment.
 Tagged releases are built by `.github/workflows/release.yml`. The workflow
 creates the wheel, npm tarball, `.skill` archive and `SHA256SUMS`, validates the
 skill archive, then attaches every artifact to the GitHub release.
+
+## Auditing a run outside the pipeline
+
+Gate 1 accepts a comparison as confirmatory only when the run ledger
+(`state.json`) shows that the unit, the grouping column and the outcomes were
+all supplied by the user. The ledger is the proof; `inferential.json` records
+the same selections, but the pipeline writes it from those same options, so on
+its own it is a self-report. An earlier revision accepted that self-report
+whenever the ledger was absent, which let two edited fields present an
+exploratory run as confirmatory.
+
+Two consequences for anyone re-running `scripts/final_audit.py` by hand:
+
+- Deliver `state.json` with the run. Without it the audit still runs, and Gate 1
+  fails with "analysis scope cannot be verified" whatever the artifacts claim.
+  The same applies to `verify`: neither tool can establish provenance from a
+  directory that has lost its ledger.
+- Re-running the audit rewrites `audit/final_audit.json`, which is hashed
+  evidence. `verify` will then report the audit as changed until the stage is
+  rebuilt by a resume. Audit a copy when the original run must stay verifiable.
+
+The reference examples commit their audit verdicts but not their ledgers,
+because the ledgers hold machine-specific absolute paths. A verdict of
+SUBMISSION-READY in `examples/survey` and `examples/repeated_measures` is
+therefore the verdict of the run that produced them; re-auditing the committed
+artifacts in a clean checkout reports the scope as unverifiable, and running
+the documented command reproduces the verdict.
 
 ## Agent Skills client validation: ZCode 3.14.4 (Windows)
 

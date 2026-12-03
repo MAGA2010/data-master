@@ -32,16 +32,16 @@
   },
   {
    "path": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\charts\\fig02_small_multiples_ci.png",
-   "bytes": 69190,
-   "ink_ratio": 0.20374,
+   "bytes": 70099,
+   "ink_ratio": 0.19055,
    "non_blank": true,
    "pixels": [
     984,
-    496
+    486
    ],
    "id": "fig02_small_multiples_ci",
    "chart_type": "small_multiples_ci",
-   "title": "1 of 1 measured outcomes differ across subject_id after correction for multiple comparisons",
+   "title": "Exploratory screen: 1 of 1 measured outcomes differ across subject_id after correction for multiple comparisons",
    "ok": true
   }
  ],

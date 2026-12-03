@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "title": "Iris morphometrics",
   "template": "nature",
-  "generated": "2026-11-01 18:27 中国标准时间",
+  "generated": "2026-12-03 02:03 太平洋标准时间(墨西哥)",
   "report_md": "D:\\数据处理 skill\\examples\\iris\\outputs\\report.md",
-  "report_md_sha256": "99a259d8d2c1ebea014d4ca59bfba32f0d641406435bbbd3dd36eb2a87b4546c",
+  "report_md_sha256": "ab7bee573edbb63e210bb7f9b051e65d46829ffbb87c02592dc2a9c49a442780",
   "executive_summary_md": "D:\\数据处理 skill\\examples\\iris\\outputs\\executive_summary.md",
   "report_html": "D:\\数据处理 skill\\examples\\iris\\outputs\\report.html",
   "html": {
     "path": "D:\\数据处理 skill\\examples\\iris\\outputs\\report.html",
-    "bytes": 578943,
+    "bytes": 586228,
     "source_md": "D:\\数据处理 skill\\examples\\iris\\outputs\\report.md",
-    "source_md_sha256": "e0ebfd2ed17d5089a6c22320a4e62e6a7b830b1cc320ad55408ed887e19345dd",
+    "source_md_sha256": "b1ac53158eb81b9ff2fec396b4ee7d8e16b82d8ac4d30d99ea0c68f3c9d90101",
     "images_embedded": 3,
     "images_missing": [],
     "self_contained": true
@@ -28,10 +28,10 @@
         "ok": true
       }
     ],
-    "sha256": "ba3088106aabd389086255df3756776a9c13e8ac710991d4819e17053add8b5e",
+    "sha256": "50502c97a5e2f70f78f495b8191da524ba22a1420ec0c1a8c60b3cacdcb4fe65",
     "reportlab_version": "5.0.1",
     "pages": 17,
-    "bytes": 478485,
+    "bytes": 483885,
     "cjk_font_embedded": true,
     "cjk_font_available": true,
     "cjk_text_present": true
@@ -47,10 +47,10 @@
         "ok": true
       }
     ],
-    "sha256": "7e206b513a7f68ca41c86d2cc5e865699cbec21f2d7907183a75d427ae5cf363",
+    "sha256": "ee965e12ef3631b8104e5a8deb6411747de5bc34e269c4c8839a8d77740fd108",
     "reportlab_version": "5.0.1",
     "pages": 17,
-    "bytes": 478197,
+    "bytes": 483731,
     "cjk_font_embedded": true,
     "cjk_font_available": true,
     "cjk_text_present": true,
@@ -61,9 +61,9 @@
     "plan": "69492b9bd35c25af",
     "validation": "070ee266feb052fd",
     "descriptive": "1816f349a61bcfd4",
-    "inferential": "2b59e20cae1b60b7",
-    "decisions": "e0548e975a90e8d1",
-    "rendered": "c428ed8bc516c143"
+    "inferential": "324ab39b16e79599",
+    "decisions": "daa82fae93d08ffa",
+    "rendered": "cf58ea8389d2d1d4"
   },
   "cleaned_sha256": "7c1b8a3004c28c85cfb2ff94ee43d4cf0f7be37b60dbe361f9d55160208592df",
   "environment": {
@@ -74,13 +74,13 @@
       "numpy": "2.4.6",
       "scipy": "1.18.1"
     },
-    "assembled_at": "2026-11-01 18:27 中国标准时间",
+    "assembled_at": "2026-12-03 02:03 太平洋标准时间(墨西哥)",
     "pipeline": {
-      "git_commit": "289135cf7a90ee7c4122f0901d7276cc5a8e8618",
+      "git_commit": "af2f072b4ce968fc6909a0971828b34353bd247f",
       "git_branch": "main",
       "git_dirty": true,
-      "git_dirty_files": 85,
-      "git_describe": "v0.3.0-3-g289135c-dirty",
+      "git_dirty_files": 93,
+      "git_describe": "v0.3.0-5-gaf2f072-dirty",
       "note": "working tree was dirty when this run started; the commit alone does not reproduce it"
     }
   },
@@ -114,6 +114,12 @@
       "caveat": "The independent unit was never declared, so each row was treated as one observation. If a row pools several plants, fields, patients or technical replicates, the effective n is smaller than the row count and every interval below is too narrow -- usually by more than the replication factor. The groups were also not assigned, so differences between them are associations and this data cannot support a reading in which the group label produced the measurement.",
       "limits": "the causal reading of every group difference, and the width of every interval",
       "resolved_by": "AUTHOR_INPUT_NEEDED: what one row represents"
+    },
+    {
+      "id": "exploratory_question",
+      "caveat": "This comparison is an exploratory screen, not a confirmatory analysis (automatic selection used for group, outcomes; the independent unit was not declared). Its p values and intervals must not be presented as confirmatory evidence until the unit, grouping column, and outcome columns are declared.",
+      "limits": "the confirmatory interpretation of every comparison and correlation",
+      "resolved_by": "AUTHOR_INPUT_NEEDED: declare unit, group, and outcomes"
     },
     {
       "id": "skew",
@@ -215,6 +221,6 @@
   "self_audit": {
     "n_forbidden": 0,
     "findings": [],
-    "n_lines_scanned": 264
+    "n_lines_scanned": 274
   }
 }

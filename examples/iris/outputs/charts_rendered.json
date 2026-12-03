@@ -32,16 +32,16 @@
   },
   {
    "path": "D:\\数据处理 skill\\examples\\iris\\outputs\\charts\\fig02_small_multiples_ci.png",
-   "bytes": 140132,
-   "ink_ratio": 0.20648,
+   "bytes": 144004,
+   "ink_ratio": 0.19869,
    "non_blank": true,
    "pixels": [
     1974,
-    1189
+    1184
    ],
    "id": "fig02_small_multiples_ci",
    "chart_type": "small_multiples_ci",
-   "title": "4 of 4 measured outcomes differ across species after correction for multiple comparisons",
+   "title": "Exploratory screen: 4 of 4 measured outcomes differ across species after correction for multiple comparisons",
    "ok": true
   },
   {

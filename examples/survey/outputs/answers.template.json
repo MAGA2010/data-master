@@ -64,5 +64,5 @@
       "required": false
     }
   },
-  "run_instructions": "fill 'value' for any entry you want to declare; unset entries keep their current behaviour"
+  "run_instructions": "Fill the required unit_key, group, and outcomes values to declare a confirmatory question. Leaving any blank keeps the analysis exploratory; optional entries may remain blank."
 }

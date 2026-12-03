@@ -23,3 +23,9 @@ data-master analyze survey_responses.csv --out outputs \
 The run finishes `SUBMISSION-READY` while withholding three decisions for a
 human answer in `outputs/answers.template.json`. The values are synthetic and
 support no claim about any real population.
+
+That verdict belongs to the run above, which supplies all three declarations
+and keeps its `state.json`. The committed artifacts do not include the ledger
+(it holds machine-specific paths), so auditing them by hand in a checkout
+reports the analysis scope as unverifiable; re-run the command to reproduce
+the verdict.

@@ -62,9 +62,9 @@ footer {
 </head>
 <body>
 <main>
-<!-- data-master HTML export: generated from report.md (sha256 5e85c70aa4e09715e99c19c0b67132b86234a3f2dd6259313e3d9f0a379c712e) by scripts/export_html.py; every number is that of the saved report, nothing was recalculated -->
+<!-- data-master HTML export: generated from report.md (sha256 143f355a3ceb29b4fef7260c0226a5db73423cd3fefa016b16407150b7a4ddcd) by scripts/export_html.py; every number is that of the saved report, nothing was recalculated -->
 <h1>Repeated-measures treatment comparison -- Statistical Report</h1>
-<blockquote><p><strong>Template</strong>: nature | <strong>Generated</strong>: 2026-11-01 18:29 中国标准时间 | <strong>Pipeline</strong>: data-master <strong>Raw input</strong>: <code>measurements.csv</code> (sha256 <code>2519c6d2304dc381...</code>) | <strong>Analysed file</strong>: <code>cleaned.csv</code> <strong>Rows</strong>: 36 raw -&gt; 36 analysed | <strong>Columns</strong>: 4 | <strong>Modality</strong>: tabular <strong>Independent unit</strong>: every unit belongs to exactly one group; multiple rows per unit are replicates, and the primary analysis is run on per-unit means <strong>Types</strong>: <code>cleaning_run.json</code> (4 columns replayed from the cleaning manifest, never re-guessed)</p></blockquote>
+<blockquote><p><strong>Template</strong>: nature | <strong>Generated</strong>: 2026-12-03 02:04 太平洋标准时间(墨西哥) | <strong>Pipeline</strong>: data-master <strong>Raw input</strong>: <code>measurements.csv</code> (sha256 <code>2519c6d2304dc381...</code>) | <strong>Analysed file</strong>: <code>cleaned.csv</code> <strong>Rows</strong>: 36 raw -&gt; 36 analysed | <strong>Columns</strong>: 4 | <strong>Modality</strong>: tabular <strong>Independent unit</strong>: every unit belongs to exactly one group; multiple rows per unit are replicates, and the primary analysis is run on per-unit means <strong>Types</strong>: <code>cleaning_run.json</code> (4 columns replayed from the cleaning manifest, never re-guessed)</p></blockquote>
 <h2>Executive summary</h2>
 <p><strong>Setup.</strong> 36 rows and 4 columns reached the analysis, of which 2 are numeric measurements, compared across 2 levels of <code>arm</code> (control, treatment).</p>
 <p><strong>The conflict.</strong> No defect capable of changing a conclusion was detected in the raw file.</p>
@@ -79,6 +79,7 @@ footer {
 <li><strong>Pre-registration</strong>: AUTHOR_INPUT_NEEDED. Nothing in the input says whether these analyses were planned in advance, and the outcome columns were chosen after the data were seen.</li>
 </ul>
 <h2>2. Methods</h2>
+<p><strong>Question selection.</strong> Scope: <strong>CONFIRMATORY</strong>. Selection sources: group: user, outcomes: user, independent_unit: user.</p>
 <h3>2.1 Cleaning</h3>
 <p>The raw file was never modified. 9 operation(s) were applied automatically and 0 were withheld for a human decision. Every applied operation names the columns it is permitted to touch; the run then compares raw against cleaned in text space and fails if any column no operation named gained a value. In this run: all 2 untouched columns kept exactly their raw values.</p>
 <p><strong>Byte-level reproducibility</strong>: passed -- hash matches. Cleaned sha256 <code>6f62b85a4cf5d537...</code>.</p>
@@ -114,12 +115,12 @@ footer {
 </ul>
 <h2>6. Reproducibility</h2>
 <p>Every number above is traceable to a script. Nothing in this report was typed by hand.</p>
-<table><thead><tr><th>Stage</th><th>Script</th><th>Artifact</th><th>sha256 (first 16)</th></tr></thead><tbody><tr><td>Profile</td><td>scripts/profile_tabular.py</td><td>analysis/profile.json</td><td>cd348014d1cca169</td></tr><tr><td>Plan</td><td>scripts/cleaning_plan.py</td><td>cleaning_plan.json</td><td>7ac8130efd147906</td></tr><tr><td>Clean</td><td>scripts/execute_cleaning.py</td><td>cleaned/cleaned.csv</td><td>6f62b85a4cf5d537</td></tr><tr><td>Validate</td><td>scripts/validate_clean.py</td><td>cleaned/validation.json</td><td>ad2137c384c90c6e</td></tr><tr><td>Describe</td><td>scripts/stats_descriptive.py</td><td>analysis/descriptive.json</td><td>6cbb044156c80a75</td></tr><tr><td>Infer</td><td>scripts/stats_inferential.py</td><td>analysis/inferential.json</td><td>777cf97debe33ea1</td></tr><tr><td>Decide figures</td><td>scripts/chart_decision.py</td><td>analysis/chart_decisions.json</td><td>a6d3103be5b99c94</td></tr><tr><td>Render figures</td><td>scripts/render_chart.py</td><td>charts/*.png</td><td>e1a6abf058364938</td></tr><tr><td>Assemble</td><td>scripts/assemble_report.py</td><td>report.md / report.pdf</td><td>self-referential -- see report_build.json</td></tr></tbody></table>
+<table><thead><tr><th>Stage</th><th>Script</th><th>Artifact</th><th>sha256 (first 16)</th></tr></thead><tbody><tr><td>Profile</td><td>scripts/profile_tabular.py</td><td>analysis/profile.json</td><td>cd348014d1cca169</td></tr><tr><td>Plan</td><td>scripts/cleaning_plan.py</td><td>cleaning_plan.json</td><td>7ac8130efd147906</td></tr><tr><td>Clean</td><td>scripts/execute_cleaning.py</td><td>cleaned/cleaned.csv</td><td>6f62b85a4cf5d537</td></tr><tr><td>Validate</td><td>scripts/validate_clean.py</td><td>cleaned/validation.json</td><td>ad2137c384c90c6e</td></tr><tr><td>Describe</td><td>scripts/stats_descriptive.py</td><td>analysis/descriptive.json</td><td>6cbb044156c80a75</td></tr><tr><td>Infer</td><td>scripts/stats_inferential.py</td><td>analysis/inferential.json</td><td>cc0d3b991338ceee</td></tr><tr><td>Decide figures</td><td>scripts/chart_decision.py</td><td>analysis/chart_decisions.json</td><td>a0397b0562df5b2f</td></tr><tr><td>Render figures</td><td>scripts/render_chart.py</td><td>charts/*.png</td><td>e1a6abf058364938</td></tr><tr><td>Assemble</td><td>scripts/assemble_report.py</td><td>report.md / report.pdf</td><td>self-referential -- see report_build.json</td></tr></tbody></table>
 <p>A document cannot contain its own hash, so the hash of <code>report.md</code> and <code>report.pdf</code> is recorded in <code>report_build.json</code> rather than on this page. Every other hash above was computed from the artifact as it exists now.</p>
 <ul>
 <li><strong>Interpreter</strong>: Python 3.13.15 on Windows-11-10.0.26200-SP0</li>
 <li><strong>Libraries</strong>: numpy 2.4.6, pandas 3.0.3, scipy 1.18.1</li>
-<li><strong>Pipeline code</strong>: data-master commit <code>289135cf7a90</code> (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.</li>
+<li><strong>Pipeline code</strong>: data-master commit <code>af2f072b4ce9</code> (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.</li>
 <li><strong>Random seeds</strong>: 42 -- every resampling interval is seeded, so it reproduces exactly.</li>
 <li><strong>Columns any operation was permitted to touch</strong>: <code>response</code>, <code>visit</code></li>
 </ul>
@@ -178,7 +179,7 @@ footer {
 <li>It does not claim any mechanism for the missingness it reports; the screening test in 2.3 is a description, not a diagnosis.</li>
 </ul>
 <hr>
-<p>*End of report. Generated 2026-11-01 18:29 中国标准时间 by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in <code>report_build.json</code>; the gate verdict, including anything that failed, is in <code>audit/final_audit.md</code>.*</p>
+<p>*End of report. Generated 2026-12-03 02:04 太平洋标准时间(墨西哥) by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in <code>report_build.json</code>; the gate verdict, including anything that failed, is in <code>audit/final_audit.md</code>.*</p>
 </main>
 <footer>This file is an export of <code>report.md</code> from a data-master run. The Markdown, the PDF and the machine-readable evidence in the run directory remain the records of account.</footer>
 </body>

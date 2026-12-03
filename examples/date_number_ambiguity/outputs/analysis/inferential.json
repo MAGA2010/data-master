@@ -30,6 +30,20 @@
     "structure": "undeclared",
     "note": "no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption"
   },
+  "analysis_question": {
+    "scope": "exploratory",
+    "confirmatory_ready": false,
+    "selection": {
+      "group": "automatic",
+      "outcomes": "automatic",
+      "independent_unit": "missing"
+    },
+    "missing_declarations": [
+      "group",
+      "outcomes",
+      "independent_unit"
+    ]
+  },
   "tests": [
     {
       "outcome": "latency_s",

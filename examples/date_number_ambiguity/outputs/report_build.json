@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "title": "Date-versus-number ambiguity",
   "template": "nature",
-  "generated": "2026-11-01 18:30 中国标准时间",
+  "generated": "2026-12-03 02:05 太平洋标准时间(墨西哥)",
   "report_md": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\report.md",
-  "report_md_sha256": "5ea0487427427ebf09954fb113faa670eb6e18611378fecdaea49bfc90bbf58b",
+  "report_md_sha256": "346b71fc588d43335e5a78d733843340017ed0bdf93b13ca1bc7c8d175046be1",
   "executive_summary_md": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\executive_summary.md",
   "report_html": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\report.html",
   "html": {
     "path": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\report.html",
-    "bytes": 204756,
+    "bytes": 208087,
     "source_md": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\report.md",
-    "source_md_sha256": "63b88f71f3054491d6a54d90d2fcb53a0eec0655a9586c54e1b143c7cba5f8c9",
+    "source_md_sha256": "fe7507afb3c316843e6b8c5a2e13a175f803e7bb7771fa2fbf69f4fd04ed740a",
     "images_embedded": 2,
     "images_missing": [],
     "self_contained": true
@@ -28,10 +28,10 @@
         "ok": true
       }
     ],
-    "sha256": "4474c87644d7dd4a2efe5a37c82f2fc73b261fbe375a67906950cd523488db8e",
+    "sha256": "f300a45976a422eb3c63af80b85466cf1c142a259861bc0aab384e8bf98a77c5",
     "reportlab_version": "5.0.1",
-    "pages": 10,
-    "bytes": 171285,
+    "pages": 11,
+    "bytes": 176482,
     "cjk_font_embedded": true,
     "cjk_font_available": true,
     "cjk_text_present": true
@@ -47,10 +47,10 @@
         "ok": true
       }
     ],
-    "sha256": "2b5e047c627f1ce8d29f4146fe4f333e21dd2df5a6e105347226fc231e992ca5",
+    "sha256": "9e62b3a16db84a27e3a10d20d870d894c6ba882f45e05f407488269e49e6d189",
     "reportlab_version": "5.0.1",
-    "pages": 10,
-    "bytes": 171303,
+    "pages": 11,
+    "bytes": 176207,
     "cjk_font_embedded": true,
     "cjk_font_available": true,
     "cjk_text_present": true,
@@ -61,9 +61,9 @@
     "plan": "42e5605ed9090f9b",
     "validation": "dab8826b466b2eb9",
     "descriptive": "3f5ae5fd2893a30b",
-    "inferential": "8534bb3195811648",
-    "decisions": "cf7926c752cfd697",
-    "rendered": "55cc00232d60ba09"
+    "inferential": "8f8867bf40cc8dc3",
+    "decisions": "09d4ea771587740d",
+    "rendered": "cde5c96b5592eba8"
   },
   "cleaned_sha256": "45480b1e8fbbdd691cb92ee6d335f63cd664a6791f9f578481b114ce8ae9dff6",
   "environment": {
@@ -74,13 +74,13 @@
       "numpy": "2.4.6",
       "scipy": "1.18.1"
     },
-    "assembled_at": "2026-11-01 18:30 中国标准时间",
+    "assembled_at": "2026-12-03 02:05 太平洋标准时间(墨西哥)",
     "pipeline": {
-      "git_commit": "289135cf7a90ee7c4122f0901d7276cc5a8e8618",
+      "git_commit": "af2f072b4ce968fc6909a0971828b34353bd247f",
       "git_branch": "main",
       "git_dirty": true,
-      "git_dirty_files": 46,
-      "git_describe": "v0.3.0-3-g289135c-dirty",
+      "git_dirty_files": 61,
+      "git_describe": "v0.3.0-5-gaf2f072-dirty",
       "note": "working tree was dirty when this run started; the commit alone does not reproduce it"
     }
   },
@@ -90,6 +90,12 @@
       "caveat": "The independent unit was never declared, so each row was treated as one observation. If a row pools several plants, fields, patients or technical replicates, the effective n is smaller than the row count and every interval below is too narrow -- usually by more than the replication factor. The groups were also not assigned, so differences between them are associations and this data cannot support a reading in which the group label produced the measurement.",
       "limits": "the causal reading of every group difference, and the width of every interval",
       "resolved_by": "AUTHOR_INPUT_NEEDED: what one row represents"
+    },
+    {
+      "id": "exploratory_question",
+      "caveat": "This comparison is an exploratory screen, not a confirmatory analysis (automatic selection used for group, outcomes; the independent unit was not declared). Its p values and intervals must not be presented as confirmatory evidence until the unit, grouping column, and outcome columns are declared.",
+      "limits": "the confirmatory interpretation of every comparison and correlation",
+      "resolved_by": "AUTHOR_INPUT_NEEDED: declare unit, group, and outcomes"
     }
   ],
   "provenance": [
@@ -137,6 +143,6 @@
   "self_audit": {
     "n_forbidden": 0,
     "findings": [],
-    "n_lines_scanned": 212
+    "n_lines_scanned": 222
   }
 }

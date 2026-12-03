@@ -1,6 +1,6 @@
 # Repeated-measures treatment comparison -- Executive summary
 
-_Generated 2026-11-01 18:29 中国标准时间 by scripts/assemble_report.py from the artifacts listed in `report_build.json`. Every statement below is a restatement of the full report, not a separate analysis._
+_Generated 2026-12-03 02:04 太平洋标准时间(墨西哥) by scripts/assemble_report.py from the artifacts listed in `report_build.json`. Every statement below is a restatement of the full report, not a separate analysis._
 
 **Headline.** `response` is compared across arm: Cohen's d = -6.35, 95% CI -9.36 to -3.35, BH-adjusted p = 6.6e-07 across a family of 1 outcomes.
 
@@ -9,6 +9,7 @@ _Generated 2026-11-01 18:29 中国标准时间 by scripts/assemble_report.py fro
 | Rows analysed | 36 (from 36 raw) |
 | Columns | 4 after cleaning, 0 dropped |
 | Grouping variable | `arm`, control, treatment |
+| Analysis scope | CONFIRMATORY |
 | Outcomes tested | 1 of 1 estimable |
 | Multiplicity | BH, family of 1, 1 surviving |
 | Cleaning operations | 9 applied, 0 withheld |

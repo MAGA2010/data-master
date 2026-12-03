@@ -12,6 +12,31 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ### Fixed
 
+- The analysis-scope check in Gate 1 could be bypassed by removing the run
+  ledger. With `state.json` present, an edited `inferential.json` that claimed
+  a confirmatory question was caught; with the ledger absent the audit accepted
+  the same claim uncross-checked, so two edited fields and one line of report
+  text turned an exploratory run SUBMISSION-READY. The scope is now
+  unverifiable without the ledger whatever the artifacts say, with a reason
+  that names `state.json` instead of the "declarations are missing" wording
+  that describes a different situation. A genuine run shared without its
+  ledger gets the same answer, because nothing in the directory can tell the
+  two apart; see "Auditing a run outside the pipeline" in `docs/VALIDATION.md`.
+- The exploratory report told readers to declare the unit, group and outcomes
+  "in `answers.template.json`", but a dataset whose cleaning raised no hold
+  never received that file. The run now writes it whenever it has a question
+  to ask.
+- The answers template could not be used as its own instructions described.
+  Its run block has the `{value, why, required}` shape and says to fill
+  `value`; the reader accepted only a bare value and crashed on the template
+  shape with `TypeError: unhashable type: 'dict'`, marking the run failed.
+  This also happened when an unfilled template was resubmitted. Both shapes
+  are accepted, a blank entry stays "not answered", and a list is accepted
+  for `outcomes` / `covariates`. Filling the three required values and
+  resuming now reaches a confirmatory scope
+  (`tests/test_scope_provenance.py`).
+- `tests/test_timeseries_holds.py` existed but was not run by CI; it and the
+  scope-provenance suite are now part of the Python 3.13 job.
 - All-missing text columns no longer crash profiling on pandas 3.1. Unicode
   normalization preserves the nullable string dtype in both the planning
   preview and cleaning execution. CI covers Python and Arrow string storage,

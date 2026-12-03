@@ -1,6 +1,6 @@
 # Repeated-measures treatment comparison -- Statistical Report
 
-> **Template**: nature | **Generated**: 2026-11-01 18:29 中国标准时间 | **Pipeline**: data-master
+> **Template**: nature | **Generated**: 2026-12-03 02:04 太平洋标准时间(墨西哥) | **Pipeline**: data-master
 > **Raw input**: `measurements.csv` (sha256 `2519c6d2304dc381...`) | **Analysed file**: `cleaned.csv`
 > **Rows**: 36 raw -> 36 analysed | **Columns**: 4 | **Modality**: tabular
 > **Independent unit**: every unit belongs to exactly one group; multiple rows per unit are replicates, and the primary analysis is run on per-unit means
@@ -25,6 +25,8 @@
 - **Pre-registration**: AUTHOR_INPUT_NEEDED. Nothing in the input says whether these analyses were planned in advance, and the outcome columns were chosen after the data were seen.
 
 ## 2. Methods
+
+**Question selection.** Scope: **CONFIRMATORY**. Selection sources: group: user, outcomes: user, independent_unit: user.
 
 ### 2.1 Cleaning
 
@@ -115,8 +117,8 @@ Every number above is traceable to a script. Nothing in this report was typed by
 | Clean | scripts/execute_cleaning.py | cleaned/cleaned.csv | 6f62b85a4cf5d537 |
 | Validate | scripts/validate_clean.py | cleaned/validation.json | ad2137c384c90c6e |
 | Describe | scripts/stats_descriptive.py | analysis/descriptive.json | 6cbb044156c80a75 |
-| Infer | scripts/stats_inferential.py | analysis/inferential.json | 777cf97debe33ea1 |
-| Decide figures | scripts/chart_decision.py | analysis/chart_decisions.json | a6d3103be5b99c94 |
+| Infer | scripts/stats_inferential.py | analysis/inferential.json | cc0d3b991338ceee |
+| Decide figures | scripts/chart_decision.py | analysis/chart_decisions.json | a0397b0562df5b2f |
 | Render figures | scripts/render_chart.py | charts/*.png | e1a6abf058364938 |
 | Assemble | scripts/assemble_report.py | report.md / report.pdf | self-referential -- see report_build.json |
 
@@ -125,7 +127,7 @@ A document cannot contain its own hash, so the hash of `report.md` and `report.p
 
 - **Interpreter**: Python 3.13.15 on Windows-11-10.0.26200-SP0
 - **Libraries**: numpy 2.4.6, pandas 3.0.3, scipy 1.18.1
-- **Pipeline code**: data-master commit `289135cf7a90` (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.
+- **Pipeline code**: data-master commit `af2f072b4ce9` (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.
 - **Random seeds**: 42 -- every resampling interval is seeded, so it reproduces exactly.
 - **Columns any operation was permitted to touch**: `response`, `visit`
 
@@ -249,4 +251,4 @@ Only the basename of each artifact and script is shown here; the full path, the 
 
 ---
 
-*End of report. Generated 2026-11-01 18:29 中国标准时间 by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in `report_build.json`; the gate verdict, including anything that failed, is in `audit/final_audit.md`.*
+*End of report. Generated 2026-12-03 02:04 太平洋标准时间(墨西哥) by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in `report_build.json`; the gate verdict, including anything that failed, is in `audit/final_audit.md`.*

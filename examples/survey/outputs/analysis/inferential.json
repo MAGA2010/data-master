@@ -29,6 +29,16 @@
     "groups_per_unit_max": 1,
     "structure": "independent_rows"
   },
+  "analysis_question": {
+    "scope": "confirmatory",
+    "confirmatory_ready": true,
+    "selection": {
+      "group": "user",
+      "outcomes": "user",
+      "independent_unit": "user"
+    },
+    "missing_declarations": []
+  },
   "tests": [
     {
       "outcome": "minutes_spent",

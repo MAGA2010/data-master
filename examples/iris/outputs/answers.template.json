@@ -73,8 +73,13 @@
     },
     "group": {
       "value": null,
-      "why": "the grouping column was auto-selected as 'species'; name it explicitly to pin the research question",
-      "required": false
+      "why": "the grouping column was auto-selected as 'species'; name it explicitly to define the research question",
+      "required": true
+    },
+    "outcomes": {
+      "value": null,
+      "why": "name one or more outcome columns before a comparison can be treated as confirmatory",
+      "required": true
     },
     "design": {
       "value": null,
@@ -82,5 +87,5 @@
       "required": false
     }
   },
-  "run_instructions": "fill 'value' for any entry you want to declare; unset entries keep their current behaviour"
+  "run_instructions": "Fill the required unit_key, group, and outcomes values to declare a confirmatory question. Leaving any blank keeps the analysis exploratory; optional entries may remain blank."
 }

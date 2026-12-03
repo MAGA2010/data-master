@@ -125,19 +125,30 @@ def gate_1_n_unit(ctx: Dict[str, Any]) -> Dict[str, Any]:
     clustered = rows_per_unit is not None and float(rows_per_unit) > 1.0
 
     issues = []
+    unverified = question.get("provenance") == "unverifiable"
     if missing_n:
         issues.append("no n recorded for: %s" % ", ".join(str(x) for x in missing_n))
     if not unit_key:
         issues.append("independent unit not declared: %s"
                       % (unit.get("note") or "no --unit-key given"))
     if not question.get("confirmatory_ready", False):
-        missing = question.get("missing_declarations") or [
-            "independent_unit", "group", "outcomes"]
-        issues.append("analysis question is exploratory; confirmatory declarations "
-                      "are missing: %s" % ", ".join(missing))
-        if not re.search(r"\*\*Analysis scope:\s*EXPLORATORY\s*[—-]\s*NOT CONFIRMATORY",
-                         ctx.get("report_text") or "", re.IGNORECASE):
-            issues.append("the report does not prominently label this comparison exploratory")
+        if unverified:
+            # a different failure from "the user never declared these": here
+            # nobody can tell, and saying "missing" would be a claim about the
+            # run that the directory cannot support
+            issues.append(
+                "analysis scope cannot be verified: this directory has no run "
+                "ledger (state.json), and the scope recorded in inferential.json "
+                "(%s) is a self-report that nothing here can cross-check"
+                % (question.get("recorded_scope") or "not recorded"))
+        else:
+            missing = question.get("missing_declarations") or [
+                "independent_unit", "group", "outcomes"]
+            issues.append("analysis question is exploratory; confirmatory declarations "
+                          "are missing: %s" % ", ".join(missing))
+            if not re.search(r"\*\*Analysis scope:\s*EXPLORATORY\s*[—-]\s*NOT CONFIRMATORY",
+                             ctx.get("report_text") or "", re.IGNORECASE):
+                issues.append("the report does not prominently label this comparison exploratory")
     if question.get("provenance_mismatch"):
         issues.append("selection provenance in inferential.json disagrees with state.json")
 
@@ -157,13 +168,20 @@ def gate_1_n_unit(ctx: Dict[str, Any]) -> Dict[str, Any]:
     if issues:
         status = "FAIL" if (not unit_key or
                              not question.get("confirmatory_ready", False)) else "WARN"
-        return gate(1, "n explicit and unit-defined", status,
-                    "n=%s is recorded per outcome and per group, but the independent "
-                    "unit or question specification is incomplete." % n_total,
-                    issues,
-                    "re-run with --unit-key, --group, and --outcomes explicitly "
-                    "declared; the report already marks incomplete selections as "
-                    "exploratory.")
+        if unverified:
+            evidence = ("n=%s is recorded per outcome and per group, but which selectors "
+                        "the user declared cannot be established without the run ledger."
+                        % n_total)
+            action = ("audit the run from its own directory with state.json present, or "
+                      "deliver state.json with the artifacts; a scope claimed only by "
+                      "inferential.json is not evidence")
+        else:
+            evidence = ("n=%s is recorded per outcome and per group, but the independent "
+                        "unit or question specification is incomplete." % n_total)
+            action = ("re-run with --unit-key, --group, and --outcomes explicitly "
+                      "declared; the report already marks incomplete selections as "
+                      "exploratory.")
+        return gate(1, "n explicit and unit-defined", status, evidence, issues, action)
     evidence = ("unit `%s` declared; primary analysis at the %s level; n=%s "
                 "across %d outcome(s)."
                 % (unit_key, primary_level, n_total, len(tests)))
@@ -805,6 +823,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             "confirmatory_ready": not missing,
             "selection": selection,
             "missing_declarations": missing,
+            "provenance": "run ledger",
         }
         recorded_question = inferential.get("analysis_question")
         if recorded_question:
@@ -813,14 +832,26 @@ def main(argv: Optional[List[str]] = None) -> int:
                 for k in ("scope", "confirmatory_ready", "selection",
                           "missing_declarations"))
         inferential["analysis_question"] = derived_question
-    elif not inferential.get("analysis_question"):
-        # No state ledger or selection metadata means explicit declarations
-        # cannot be proven; absent evidence stays exploratory.
+    else:
+        # No run ledger means the selectors the user supplied cannot be proven
+        # from anything else in the directory. inferential.json's
+        # analysis_question is written by the pipeline from those same options,
+        # so on its own it is a self-report, not evidence. It used to be
+        # accepted here without a cross-check whenever it happened to exist,
+        # which let two edited fields present an exploratory run as
+        # confirmatory. Absent evidence stays exploratory whatever the
+        # analysis file claims, and the reason says which of the two happened.
+        recorded = inferential.get("analysis_question") or {}
         inferential["analysis_question"] = {
             "scope": "exploratory", "confirmatory_ready": False,
-            "selection": {"group": "automatic", "outcomes": "automatic",
-                          "independent_unit": "missing"},
+            "selection": {"group": "unverified", "outcomes": "unverified",
+                          "independent_unit": "unverified"},
             "missing_declarations": ["group", "outcomes", "independent_unit"],
+            "provenance": "unverifiable",
+            "recorded_scope": recorded.get("scope"),
+            # deliberately NOT provenance_mismatch: there is no ledger here for
+            # the record to disagree with, and claiming one would be untrue
+            "uncorroborated_claim": bool(recorded.get("confirmatory_ready")),
         }
     ctx: Dict[str, Any] = {
         "title": build.get("title") or outdir.name,

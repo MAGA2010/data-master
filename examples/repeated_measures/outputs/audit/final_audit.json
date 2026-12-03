@@ -1,6 +1,6 @@
 {
   "title": "Repeated-measures treatment comparison",
-  "generated": "2026-11-01 18:29 中国标准时间",
+  "generated": "2026-12-03 02:04 太平洋标准时间(墨西哥)",
   "template": "nature",
   "verdict": "SUBMISSION-READY",
   "gates": [
@@ -56,7 +56,7 @@
       "gate": 7,
       "name": "no association-to-mechanism upgrade",
       "status": "PASS",
-      "evidence": "no forbidden construction appears outside a disclaimer (11 patterns checked across 252 lines).",
+      "evidence": "no forbidden construction appears outside a disclaimer (11 patterns checked across 254 lines).",
       "issues": [],
       "fix": ""
     },
@@ -93,7 +93,7 @@
     {
       "check": "PDF delivered",
       "status": "PASS",
-      "detail": "backend reportlab, 127063 bytes"
+      "detail": "backend reportlab, 127215 bytes"
     },
     {
       "check": "writer self-audit",

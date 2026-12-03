@@ -242,9 +242,17 @@ def apply_answers_run_block(answers_path: Optional[str], options: Dict[str, Any]
             errors.append("run block: unknown key %r (accepted: unit_key, unit, "
                           "group, outcomes, design, journal, covariates)" % key)
             continue
-        # Null entries in the generated template mean "not answered yet".
-        # They must leave the exploratory defaults intact rather than fail
-        # column validation or overwrite an existing option.
+        # The generated template writes each run question as
+        # {"value": null, "why": ..., "required": ...} and its instructions
+        # say to fill "value"; a hand-written file may give the bare value.
+        # Accept both shapes. Until now only the bare shape was read: a filled
+        # template reached the column check as a dict and crashed the run
+        # with "unhashable type: 'dict'".
+        if isinstance(value, dict):
+            value = value.get("value")
+        # A null or blank entry means "not answered yet". It must leave the
+        # exploratory defaults intact rather than fail column validation or
+        # overwrite an existing option.
         if value is None or value == "":
             continue
         if not _unset(key, "auto" if key in ("design", "journal") else None):
@@ -253,7 +261,10 @@ def apply_answers_run_block(answers_path: Optional[str], options: Dict[str, Any]
             errors.append("run block: %s=%r is not a column of this dataset" % (key, value))
             continue
         if key in ("outcomes", "covariates"):
-            cols = [c.strip() for c in str(value).split(",") if c.strip()]
+            # "one or more outcome columns" reads naturally as a list in JSON
+            cols = ([str(c).strip() for c in value] if isinstance(value, list)
+                    else [c.strip() for c in str(value).split(",")])
+            cols = [c for c in cols if c]
             if columns is not None:
                 bad = [c for c in cols if c not in columns]
                 if bad:
@@ -288,14 +299,20 @@ def augment_answers_template(outdir: Path, options: Dict[str, Any],
     One file should carry every question the pipeline will not answer itself:
     the cleaning holds (written by cleaning_plan.py) and the run declarations
     the audit flags as AUTHOR_INPUT_NEEDED when left blank.
+
+    The file is created when the run has questions but cleaning raised no
+    hold. Returning early in that case left an exploratory report telling the
+    reader to declare the unit, group and outcomes "in answers.template.json"
+    -- a file the run had never written.
     """
     path = outdir / "answers.template.json"
-    if not path.exists():
-        return
-    try:
-        doc = json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        return
+    created = not path.exists()
+    doc: Dict[str, Any] = {"schema_version": "1.1", "decisions": []}
+    if not created:
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return
     run: Dict[str, Any] = {}
     if not options.get("unit_key"):
         run["unit_key"] = {
@@ -331,6 +348,14 @@ def augment_answers_template(outdir: Path, options: Dict[str, Any],
             "required": False}
     if run:
         doc["run"] = run
+        if created:
+            doc["instructions"] = (
+                "No cleaning decision in this run needs a human answer, so "
+                "'decisions' is empty. This file carries only the run-level "
+                "declarations: fill 'value' under 'run' and re-run with "
+                "--answers <this file>.")
+        if not isinstance(doc.get("decisions"), list):
+            doc["decisions"] = []
         doc.setdefault("run_instructions",
                        "Fill the required unit_key, group, and outcomes values to "
                        "declare a confirmatory question. Leaving any blank keeps the "

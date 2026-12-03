@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.1",
+  "decisions": [],
+  "run": {
+    "design": {
+      "value": null,
+      "why": "the EQUATOR checklist is undetermined; pass a design id (see references/journal-reporting-standards.json)",
+      "required": false
+    },
+    "journal": {
+      "value": null,
+      "why": "journal family defaults to nature; one of nature/nejm/science/lancet",
+      "required": false
+    }
+  },
+  "instructions": "No cleaning decision in this run needs a human answer, so 'decisions' is empty. This file carries only the run-level declarations: fill 'value' under 'run' and re-run with --answers <this file>.",
+  "run_instructions": "Fill the required unit_key, group, and outcomes values to declare a confirmatory question. Leaving any blank keeps the analysis exploratory; optional entries may remain blank."
+}

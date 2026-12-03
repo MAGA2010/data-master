@@ -1,6 +1,6 @@
 # Iris morphometrics -- Statistical Report
 
-> **Template**: nature | **Generated**: 2026-11-01 18:27 中国标准时间 | **Pipeline**: data-master
+> **Template**: nature | **Generated**: 2026-12-03 02:03 太平洋标准时间(墨西哥) | **Pipeline**: data-master
 > **Raw input**: `iris_dirty.csv` (sha256 `d5e5668ecd92e4d3...`) | **Analysed file**: `cleaned.csv`
 > **Rows**: 158 raw -> 158 analysed | **Columns**: 7 | **Modality**: tabular
 > **Independent unit**: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption
@@ -9,6 +9,8 @@
 ## Executive summary
 
 **Setup.** 158 rows and 7 columns reached the analysis, of which 5 are numeric measurements, compared across 3 levels of `species` (setosa, versicolor, virginica).
+
+**Analysis scope: EXPLORATORY — NOT CONFIRMATORY.** Some required declarations are missing (group, outcomes, independent_unit). The comparisons and their p values are screening results. Declare the independent unit, group, and outcomes in `answers.template.json` before using them as confirmatory evidence.
 
 **The conflict.** The raw file was not safe to analyse as it stood: 3 label group(s) in `species` differed only by case, which would have split the comparison into spurious sub-groups and halved the group sizes; 9 exact-duplicate rows (5.7%) were present and left in place; 5 conversion(s) were withheld rather than guessed at; `sepal_width_cm` was 3.8% missing and was not imputed.
 
@@ -23,9 +25,13 @@
 - **Grouping variable**: `species`, which the router scored highest among the columns able to form groups (score 0.667, balance 1.00 as entropy normalised by log of the level count). Grouping by a column with a single level would have returned one group compared with itself and a confident, meaningless zero.
   Excluded from grouping because they cannot form groups: `notes` (0 observed levels).
 - **Row meaning**: the router suggests `row`; that is a heuristic, and the real answer is an open question below.
+- **Analysis scope**: EXPLORATORY, not confirmatory; the following declarations are incomplete: group, outcomes, independent_unit.
 - **Pre-registration**: AUTHOR_INPUT_NEEDED. Nothing in the input says whether these analyses were planned in advance, and the outcome columns were chosen after the data were seen.
 
 ## 2. Methods
+
+**Question selection.** Scope: **EXPLORATORY**. Selection sources: group: automatic, outcomes: automatic, independent_unit: missing.
+These results are exploratory screens. The independent unit, group, and outcomes must all be declared before the comparisons can be treated as confirmatory.
 
 ### 2.1 Cleaning
 
@@ -180,7 +186,11 @@ These are associations among measurements taken on the same rows. Nothing here f
 - *Limits*: the causal reading of every group difference, and the width of every interval
 - *Status*: AUTHOR_INPUT_NEEDED: what one row represents
 
-**C6. skew.** `sepal_length_cm` (skew 1.87) is strongly skewed. The parametric tests were retained rather than replaced, because at these sample sizes the mean statistic is robust by the central limit theorem while a rank test would discard the effect sizes; each result is cross-checked against its rank equivalent in Appendix A3 and the two agree.
+**C6. exploratory question.** This comparison is an exploratory screen, not a confirmatory analysis (automatic selection used for group, outcomes; the independent unit was not declared). Its p values and intervals must not be presented as confirmatory evidence until the unit, grouping column, and outcome columns are declared.
+- *Limits*: the confirmatory interpretation of every comparison and correlation
+- *Status*: AUTHOR_INPUT_NEEDED: declare unit, group, and outcomes
+
+**C7. skew.** `sepal_length_cm` (skew 1.87) is strongly skewed. The parametric tests were retained rather than replaced, because at these sample sizes the mean statistic is robust by the central limit theorem while a rank test would discard the effect sizes; each result is cross-checked against its rank equivalent in Appendix A3 and the two agree.
 - *Limits*: the mean-based summaries; median and IQR are reported alongside
 - *Status*: cross-checked in Appendix A3
 
@@ -195,9 +205,9 @@ Every number above is traceable to a script. Nothing in this report was typed by
 | Clean | scripts/execute_cleaning.py | cleaned/cleaned.csv | 7c1b8a3004c28c85 |
 | Validate | scripts/validate_clean.py | cleaned/validation.json | 070ee266feb052fd |
 | Describe | scripts/stats_descriptive.py | analysis/descriptive.json | 1816f349a61bcfd4 |
-| Infer | scripts/stats_inferential.py | analysis/inferential.json | 2b59e20cae1b60b7 |
-| Decide figures | scripts/chart_decision.py | analysis/chart_decisions.json | e0548e975a90e8d1 |
-| Render figures | scripts/render_chart.py | charts/*.png | c428ed8bc516c143 |
+| Infer | scripts/stats_inferential.py | analysis/inferential.json | 324ab39b16e79599 |
+| Decide figures | scripts/chart_decision.py | analysis/chart_decisions.json | daa82fae93d08ffa |
+| Render figures | scripts/render_chart.py | charts/*.png | cf58ea8389d2d1d4 |
 | Assemble | scripts/assemble_report.py | report.md / report.pdf | self-referential -- see report_build.json |
 
 
@@ -205,7 +215,7 @@ A document cannot contain its own hash, so the hash of `report.md` and `report.p
 
 - **Interpreter**: Python 3.13.15 on Windows-11-10.0.26200-SP0
 - **Libraries**: numpy 2.4.6, pandas 3.0.3, scipy 1.18.1
-- **Pipeline code**: data-master commit `289135cf7a90` (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.
+- **Pipeline code**: data-master commit `af2f072b4ce9` (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.
 - **Random seeds**: 42 -- every resampling interval is seeded, so it reproduces exactly.
 - **Columns any operation was permitted to touch**: `petal_length_cm`, `petal_width_cm`, `sepal_length_cm`, `sepal_width_cm`, `species`, `species_code`
 
@@ -228,18 +238,18 @@ Each figure carries one argument and its title states that argument as a finding
 - **Chart alternatives rejected**: one histogram per variable as separate figures -- same argument repeated; the reader has to re-read the framing each time; box plot only -- understates the tail, which is precisely what decides the test choice
 - **Source**: `scripts/chart_decision.py` -> `charts/fig01_distribution_panel.png` rendered by `scripts/render_chart.py`, 102,812 bytes, ink ratio 0.3184
 
-### Figure 2 -- 4 of 4 measured outcomes differ across species after correction for multiple comparisons
+### Figure 2 -- Exploratory screen: 4 of 4 measured outcomes differ across species after correction for multiple comparisons
 
-*Mean of each outcome by species with 95% confidence intervals, setosa, versicolor, virginica. Welch ANOVA (unequal variance); one-way ANOVA. Raw p values are BH-corrected across a family of 4 outcomes.*
+*Exploratory comparison; not confirmatory until the independent unit, grouping column, and outcomes are declared. Mean of each outcome by species with 95% confidence intervals, setosa, versicolor, virginica. Welch ANOVA (unequal variance); one-way ANOVA. Raw p values are BH-corrected across a family of 4 outcomes.*
 
-![Figure 2: 4 of 4 measured outcomes differ across species after correction for multiple comparisons](charts/fig02_small_multiples_ci.png)
+![Figure 2: Exploratory screen: 4 of 4 measured outcomes differ across species after correction for multiple comparisons](charts/fig02_small_multiples_ci.png)
 
 - **What it shows**: petal_length_cm differs across species by omega squared = 0.939 (95% CI 0.926 to 0.953), BH-adjusted p = 3.697e-69; petal_width_cm differs across species by omega squared = 0.926 (95% CI 0.910 to 0.943), BH-adjusted p = 7.811e-65; sepal_length_cm differs across species by omega squared = 0.488 (95% CI 0.377 to 0.665), BH-adjusted p = 1.228e-23; sepal_width_cm differs across species by omega squared = 0.418 (95% CI 0.304 to 0.537), BH-adjusted p = 9.266e-19.
 - **How to read it**: Every tested outcome separates the groups.
 - **What follows**: Carry the effect sizes forward, not the p values: a difference that is real can still be too small to matter.
 - **Uncertainty shown**: 95% confidence intervals on every group mean
 - **Chart alternatives rejected**: pie chart -- group means are not parts of a whole; 3D bar chart -- the third dimension encodes nothing; radar chart -- angle and area are hard to compare and imply the axes are commensurate
-- **Source**: `scripts/chart_decision.py` -> `charts/fig02_small_multiples_ci.png` rendered by `scripts/render_chart.py`, 140,132 bytes, ink ratio 0.2065
+- **Source**: `scripts/chart_decision.py` -> `charts/fig02_small_multiples_ci.png` rendered by `scripts/render_chart.py`, 144,004 bytes, ink ratio 0.1987
 
 ### Figure 3 -- petal_length_cm and petal_width_cm are the strongest pair (spearman = 0.94)
 
@@ -439,21 +449,23 @@ Only the basename of each artifact and script is shown here; the full path, the 
 
 ## Appendix B. Open questions the data cannot answer
 
-8 questions must be answered by someone who knows how the data were collected. They are listed with the consequence of leaving them unanswered, because an unanswered question that carries no stated cost is one nobody will prioritise.
+10 questions must be answered by someone who knows how the data were collected. They are listed with the consequence of leaving them unanswered, because an unanswered question that carries no stated cost is one nobody will prioritise.
 
 | # | Question | Why it matters | Cost of leaving it open |
 |---|---|---|---|
 | 1 | What does one row represent? | Every interval in this report is conditional on one row being one independent observation. If a row pools replicates, subjects, sites or runs, the effective n is smaller than the row count and every interval is too narrow. | HIGH -- rescales every interval in the report |
-| 2 | Were these outcomes chosen in advance? | Nothing in the input records a pre-specified analysis plan, and the outcome family was assembled from the columns present. Without that, the family-size correction controls multiplicity within this report but cannot address selection across reports. | HIGH -- determines whether the correction is the right one |
-| 3 | Are the 9 duplicated rows independent? | They are byte-identical repeats. If they are double entry they inflate n; if they are genuine repeated measurement they belong in the design. The pipeline does not guess, and A1.1 records this as a gap rather than a result. | HIGH -- inflates n and narrows intervals |
-| 4 | How should `coerce_numeric` on `height_m` be resolved? | 153 of 158 non-null values parse as numbers and the other 5 do not (e.g. '--', '--', '--'). Converting would turn those into missing values, after which a recorded category (say 'unknown') would be indistinguishable from a value that was never collected. The failures are all blank or conventional sentinels, so treating them as missing is defensible -- but 'not recorded' is a claim about the study, not a formatting detail, and it stays yours to make. | MEDIUM -- the pipeline stopped at this decision instead of guessing |
-| 5 | How should `merge_case_variants` on `species` be resolved? | once the automatic whitespace/quote hygiene has run, 3 label group(s) still differ only by case (6 levels -> 3 after casefold); collapsed automatically because this is a lossless canonicalisation | MEDIUM -- the pipeline stopped at this decision instead of guessing |
-| 6 | How should `dedupe_exact` on the file be resolved? | 9 exact-duplicate rows (5.7% of rows) | MEDIUM -- the pipeline stopped at this decision instead of guessing |
-| 7 | How should `drop_impossible` on `sepal_length_cm` be resolved? | `sepal_length_cm` has 1 negative value(s) (min=-1.0) for a physically non-negative quantity | MEDIUM -- the pipeline stopped at this decision instead of guessing |
-| 8 | How should `impute_categorical` on `petal_width_cm`, `sepal_width_cm` be resolved? | categorical column(s) with missing values; adding a mode level invents a category | MEDIUM -- the pipeline stopped at this decision instead of guessing |
+| 2 | Which grouping column defines the question of interest? | An automatic candidate may be useful for exploration, but only the study question can identify the comparison that should be primary. | HIGH -- determines which comparisons belong in the primary analysis |
+| 3 | Which outcome column or columns were selected for this question? | The exploratory run selected outcome columns automatically. Name the outcomes that define the intended comparison. | HIGH -- determines the outcome family and multiplicity correction |
+| 4 | Were these outcomes chosen in advance? | Nothing in the input records a pre-specified analysis plan, and the outcome family was assembled from the columns present. Without that, the family-size correction controls multiplicity within this report but cannot address selection across reports. | HIGH -- determines whether the correction is the right one |
+| 5 | Are the 9 duplicated rows independent? | They are byte-identical repeats. If they are double entry they inflate n; if they are genuine repeated measurement they belong in the design. The pipeline does not guess, and A1.1 records this as a gap rather than a result. | HIGH -- inflates n and narrows intervals |
+| 6 | How should `coerce_numeric` on `height_m` be resolved? | 153 of 158 non-null values parse as numbers and the other 5 do not (e.g. '--', '--', '--'). Converting would turn those into missing values, after which a recorded category (say 'unknown') would be indistinguishable from a value that was never collected. The failures are all blank or conventional sentinels, so treating them as missing is defensible -- but 'not recorded' is a claim about the study, not a formatting detail, and it stays yours to make. | MEDIUM -- the pipeline stopped at this decision instead of guessing |
+| 7 | How should `merge_case_variants` on `species` be resolved? | once the automatic whitespace/quote hygiene has run, 3 label group(s) still differ only by case (6 levels -> 3 after casefold); collapsed automatically because this is a lossless canonicalisation | MEDIUM -- the pipeline stopped at this decision instead of guessing |
+| 8 | How should `dedupe_exact` on the file be resolved? | 9 exact-duplicate rows (5.7% of rows) | MEDIUM -- the pipeline stopped at this decision instead of guessing |
+| 9 | How should `drop_impossible` on `sepal_length_cm` be resolved? | `sepal_length_cm` has 1 negative value(s) (min=-1.0) for a physically non-negative quantity | MEDIUM -- the pipeline stopped at this decision instead of guessing |
+| 10 | How should `impute_categorical` on `petal_width_cm`, `sepal_width_cm` be resolved? | categorical column(s) with missing values; adding a mode level invents a category | MEDIUM -- the pipeline stopped at this decision instead of guessing |
 
 
-Of these, 3 are already reflected as caveats in section 5.
+Of these, 4 are already reflected as caveats in section 5.
 
 ### What this report does not claim
 
@@ -464,4 +476,4 @@ Of these, 3 are already reflected as caveats in section 5.
 
 ---
 
-*End of report. Generated 2026-11-01 18:27 中国标准时间 by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in `report_build.json`; the gate verdict, including anything that failed, is in `audit/final_audit.md`.*
+*End of report. Generated 2026-12-03 02:03 太平洋标准时间(墨西哥) by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in `report_build.json`; the gate verdict, including anything that failed, is in `audit/final_audit.md`.*

@@ -19,5 +19,11 @@ only as a labelled secondary analysis.
 - [Inferential evidence](../../examples/repeated_measures/outputs/analysis/inferential.json)
 - [Final audit](../../examples/repeated_measures/outputs/audit/final_audit.md)
 
+The audit reads SUBMISSION-READY because the command above declares the unit,
+the grouping column and the outcome. That verdict is the run's own: the ledger
+proving the declarations is not committed, so a hand-run audit of the artifacts
+alone reports the scope as unverifiable
+([why](../VALIDATION.md#auditing-a-run-outside-the-pipeline)).
+
 This case demonstrates the main statistical safety boundary: more rows do not
 automatically mean more independent evidence.

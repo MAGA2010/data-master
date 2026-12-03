@@ -1,6 +1,6 @@
 # Synthetic survey responses -- Executive summary
 
-_Generated 2026-11-01 18:29 中国标准时间 by scripts/assemble_report.py from the artifacts listed in `report_build.json`. Every statement below is a restatement of the full report, not a separate analysis._
+_Generated 2026-12-03 02:04 太平洋标准时间(墨西哥) by scripts/assemble_report.py from the artifacts listed in `report_build.json`. Every statement below is a restatement of the full report, not a separate analysis._
 
 **Headline.** `minutes_spent` is compared across satisfaction: rank epsilon squared = 0.86, 95% CI 0.75 to 0.96, BH-adjusted p = 1.4e-15 across a family of 1 outcomes.
 
@@ -9,6 +9,7 @@ _Generated 2026-11-01 18:29 中国标准时间 by scripts/assemble_report.py fro
 | Rows analysed | 120 (from 120 raw) |
 | Columns | 6 after cleaning, 0 dropped |
 | Grouping variable | `satisfaction`, Dissatisfied, Neutral, Satisfied, Very dissatisfied, Very satisfied |
+| Analysis scope | CONFIRMATORY |
 | Outcomes tested | 1 of 1 estimable |
 | Multiplicity | BH, family of 1, 1 surviving |
 | Cleaning operations | 9 applied, 0 withheld |
