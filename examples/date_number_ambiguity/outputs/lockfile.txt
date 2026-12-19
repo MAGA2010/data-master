@@ -1,7 +1,7 @@
 # data-master lockfile -- exact versions that produced this run's artifacts.
 # Install with the project's virtual-environment interpreter: python -m pip install -r lockfile.txt
-# pipeline commit: af2f072b4ce968fc6909a0971828b34353bd247f (dirty working tree)
-# python: 3.13.15 on Windows-11-10.0.26200-SP0
+# pipeline commit: fa94dd3b640ed48a1990cca391d97049b416b91e
+# python: 3.13.15 on Windows-11-10.0.26300-SP0
 numpy==2.4.6
 pandas==3.0.3
 scipy==1.18.1

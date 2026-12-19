@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "title": "Date-versus-number ambiguity",
   "template": "nature",
-  "generated": "2026-12-03 02:05 太平洋标准时间(墨西哥)",
+  "generated": "2026-12-19 01:52 UTC-0800",
   "report_md": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\report.md",
-  "report_md_sha256": "346b71fc588d43335e5a78d733843340017ed0bdf93b13ca1bc7c8d175046be1",
+  "report_md_sha256": "a5d4f8243e525826c627cdcc556ba3f950c32e389abfcd341e5d1b9ccf593cd6",
   "executive_summary_md": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\executive_summary.md",
   "report_html": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\report.html",
   "html": {
     "path": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\report.html",
-    "bytes": 208087,
+    "bytes": 207993,
     "source_md": "D:\\数据处理 skill\\examples\\date_number_ambiguity\\outputs\\report.md",
-    "source_md_sha256": "fe7507afb3c316843e6b8c5a2e13a175f803e7bb7771fa2fbf69f4fd04ed740a",
+    "source_md_sha256": "0d0f1f26047cba578ec9eda19000c22bf227f9a595b18e5ee149a905de20f29f",
     "images_embedded": 2,
     "images_missing": [],
     "self_contained": true
@@ -28,13 +28,13 @@
         "ok": true
       }
     ],
-    "sha256": "f300a45976a422eb3c63af80b85466cf1c142a259861bc0aab384e8bf98a77c5",
+    "sha256": "c72735c4b4b23a3b7e03836ff031f5e338639b7ca49f4e41f94a8ceef428a0ea",
     "reportlab_version": "5.0.1",
     "pages": 11,
-    "bytes": 176482,
-    "cjk_font_embedded": true,
-    "cjk_font_available": true,
-    "cjk_text_present": true
+    "bytes": 175343,
+    "cjk_font_embedded": false,
+    "cjk_font_available": false,
+    "cjk_text_present": false
   },
   "pdf_probe": {
     "pdf_written": true,
@@ -47,13 +47,13 @@
         "ok": true
       }
     ],
-    "sha256": "9e62b3a16db84a27e3a10d20d870d894c6ba882f45e05f407488269e49e6d189",
+    "sha256": "08f6df695ab30ab53926a911a7cdd400f74bdb14906c5352414f0641125c9192",
     "reportlab_version": "5.0.1",
     "pages": 11,
-    "bytes": 176207,
-    "cjk_font_embedded": true,
-    "cjk_font_available": true,
-    "cjk_text_present": true,
+    "bytes": 175151,
+    "cjk_font_embedded": false,
+    "cjk_font_available": false,
+    "cjk_text_present": false,
     "probed_from": "throwaway first pass; the delivered PDF is re-rendered"
   },
   "artifact_hashes": {
@@ -68,20 +68,20 @@
   "cleaned_sha256": "45480b1e8fbbdd691cb92ee6d335f63cd664a6791f9f578481b114ce8ae9dff6",
   "environment": {
     "python": "3.13.15",
-    "platform": "Windows-11-10.0.26200-SP0",
+    "platform": "Windows-11-10.0.26300-SP0",
     "libs": {
       "pandas": "3.0.3",
       "numpy": "2.4.6",
       "scipy": "1.18.1"
     },
-    "assembled_at": "2026-12-03 02:05 太平洋标准时间(墨西哥)",
+    "assembled_at": "2026-12-19 01:52 UTC-0800",
     "pipeline": {
-      "git_commit": "af2f072b4ce968fc6909a0971828b34353bd247f",
+      "git_commit": "fa94dd3b640ed48a1990cca391d97049b416b91e",
       "git_branch": "main",
-      "git_dirty": true,
-      "git_dirty_files": 61,
-      "git_describe": "v0.3.0-5-gaf2f072-dirty",
-      "note": "working tree was dirty when this run started; the commit alone does not reproduce it"
+      "git_dirty": false,
+      "git_dirty_files": 0,
+      "git_describe": "v0.3.0-14-gfa94dd3",
+      "note": "commit is sufficient to reproduce the pipeline code"
     }
   },
   "caveats": [

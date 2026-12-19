@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "title": "Iris morphometrics",
   "template": "nature",
-  "generated": "2026-12-03 02:03 太平洋标准时间(墨西哥)",
+  "generated": "2026-12-19 01:50 UTC-0800",
   "report_md": "D:\\数据处理 skill\\examples\\iris\\outputs\\report.md",
-  "report_md_sha256": "ab7bee573edbb63e210bb7f9b051e65d46829ffbb87c02592dc2a9c49a442780",
+  "report_md_sha256": "2cfeaf075462e006c90fa8095271771212c09a3f163ea6b506a75741d46ea383",
   "executive_summary_md": "D:\\数据处理 skill\\examples\\iris\\outputs\\executive_summary.md",
   "report_html": "D:\\数据处理 skill\\examples\\iris\\outputs\\report.html",
   "html": {
     "path": "D:\\数据处理 skill\\examples\\iris\\outputs\\report.html",
-    "bytes": 586228,
+    "bytes": 586134,
     "source_md": "D:\\数据处理 skill\\examples\\iris\\outputs\\report.md",
-    "source_md_sha256": "b1ac53158eb81b9ff2fec396b4ee7d8e16b82d8ac4d30d99ea0c68f3c9d90101",
+    "source_md_sha256": "1a346a54793d8e643431346f56d1d5a95ac60b59a47408117176bc607371007e",
     "images_embedded": 3,
     "images_missing": [],
     "self_contained": true
@@ -28,13 +28,13 @@
         "ok": true
       }
     ],
-    "sha256": "50502c97a5e2f70f78f495b8191da524ba22a1420ec0c1a8c60b3cacdcb4fe65",
+    "sha256": "5c6e4c2c3aab1493a9a2a3047100b4a62e1ecbf809c2a9a0bc79287ddbf63bf5",
     "reportlab_version": "5.0.1",
     "pages": 17,
-    "bytes": 483885,
-    "cjk_font_embedded": true,
-    "cjk_font_available": true,
-    "cjk_text_present": true
+    "bytes": 482741,
+    "cjk_font_embedded": false,
+    "cjk_font_available": false,
+    "cjk_text_present": false
   },
   "pdf_probe": {
     "pdf_written": true,
@@ -47,13 +47,13 @@
         "ok": true
       }
     ],
-    "sha256": "ee965e12ef3631b8104e5a8deb6411747de5bc34e269c4c8839a8d77740fd108",
+    "sha256": "e858253fa2aa915c1ec73c22d55b4869b2548b9a450c9eda79dfc5955892f5bd",
     "reportlab_version": "5.0.1",
     "pages": 17,
-    "bytes": 483731,
-    "cjk_font_embedded": true,
-    "cjk_font_available": true,
-    "cjk_text_present": true,
+    "bytes": 482672,
+    "cjk_font_embedded": false,
+    "cjk_font_available": false,
+    "cjk_text_present": false,
     "probed_from": "throwaway first pass; the delivered PDF is re-rendered"
   },
   "artifact_hashes": {
@@ -68,20 +68,20 @@
   "cleaned_sha256": "7c1b8a3004c28c85cfb2ff94ee43d4cf0f7be37b60dbe361f9d55160208592df",
   "environment": {
     "python": "3.13.15",
-    "platform": "Windows-11-10.0.26200-SP0",
+    "platform": "Windows-11-10.0.26300-SP0",
     "libs": {
       "pandas": "3.0.3",
       "numpy": "2.4.6",
       "scipy": "1.18.1"
     },
-    "assembled_at": "2026-12-03 02:03 太平洋标准时间(墨西哥)",
+    "assembled_at": "2026-12-19 01:50 UTC-0800",
     "pipeline": {
-      "git_commit": "af2f072b4ce968fc6909a0971828b34353bd247f",
+      "git_commit": "fa94dd3b640ed48a1990cca391d97049b416b91e",
       "git_branch": "main",
-      "git_dirty": true,
-      "git_dirty_files": 93,
-      "git_describe": "v0.3.0-5-gaf2f072-dirty",
-      "note": "working tree was dirty when this run started; the commit alone does not reproduce it"
+      "git_dirty": false,
+      "git_dirty_files": 0,
+      "git_describe": "v0.3.0-14-gfa94dd3",
+      "note": "commit is sufficient to reproduce the pipeline code"
     }
   },
   "caveats": [

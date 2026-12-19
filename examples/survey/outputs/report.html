@@ -62,9 +62,9 @@ footer {
 </head>
 <body>
 <main>
-<!-- data-master HTML export: generated from report.md (sha256 19b5f8a6b32c502f3135aa967c638699894a52fe5836e7b6c1c30d1fdf45e930) by scripts/export_html.py; every number is that of the saved report, nothing was recalculated -->
+<!-- data-master HTML export: generated from report.md (sha256 2638198db6760caf49e833afecbf433385718b3fede4c48ca2c39829853c0cbd) by scripts/export_html.py; every number is that of the saved report, nothing was recalculated -->
 <h1>Synthetic survey responses -- Statistical Report</h1>
-<blockquote><p><strong>Template</strong>: nature | <strong>Generated</strong>: 2026-12-03 02:04 太平洋标准时间(墨西哥) | <strong>Pipeline</strong>: data-master <strong>Raw input</strong>: <code>survey_responses.csv</code> (sha256 <code>a023b82a29c35fa8...</code>) | <strong>Analysed file</strong>: <code>cleaned.csv</code> <strong>Rows</strong>: 120 raw -&gt; 120 analysed | <strong>Columns</strong>: 6 | <strong>Modality</strong>: tabular <strong>Independent unit</strong>: <strong>Types</strong>: <code>cleaning_run.json</code> (6 columns replayed from the cleaning manifest, never re-guessed)</p></blockquote>
+<blockquote><p><strong>Template</strong>: nature | <strong>Generated</strong>: 2026-12-19 01:51 UTC-0800 | <strong>Pipeline</strong>: data-master <strong>Raw input</strong>: <code>survey_responses.csv</code> (sha256 <code>a023b82a29c35fa8...</code>) | <strong>Analysed file</strong>: <code>cleaned.csv</code> <strong>Rows</strong>: 120 raw -&gt; 120 analysed | <strong>Columns</strong>: 6 | <strong>Modality</strong>: tabular <strong>Independent unit</strong>: <strong>Types</strong>: <code>cleaning_run.json</code> (6 columns replayed from the cleaning manifest, never re-guessed)</p></blockquote>
 <h2>Executive summary</h2>
 <p><strong>Setup.</strong> 120 rows and 6 columns reached the analysis, of which 2 are numeric measurements, compared across 5 levels of <code>satisfaction</code> (Dissatisfied, Neutral, Satisfied, Very dissatisfied, Very satisfied).</p>
 <p><strong>The conflict.</strong> The raw file was not safe to analyse as it stood: 3 conversion(s) were withheld rather than guessed at; <code>minutes_spent</code> was 7.5% missing and was not imputed.</p>
@@ -132,16 +132,16 @@ footer {
 <table><thead><tr><th>Stage</th><th>Script</th><th>Artifact</th><th>sha256 (first 16)</th></tr></thead><tbody><tr><td>Profile</td><td>scripts/profile_tabular.py</td><td>analysis/profile.json</td><td>7cf1ef05d05552d2</td></tr><tr><td>Plan</td><td>scripts/cleaning_plan.py</td><td>cleaning_plan.json</td><td>7176bc9d669e8010</td></tr><tr><td>Clean</td><td>scripts/execute_cleaning.py</td><td>cleaned/cleaned.csv</td><td>a023b82a29c35fa8</td></tr><tr><td>Validate</td><td>scripts/validate_clean.py</td><td>cleaned/validation.json</td><td>a21d5a6adff9c3a8</td></tr><tr><td>Describe</td><td>scripts/stats_descriptive.py</td><td>analysis/descriptive.json</td><td>6258fc3c41de7f74</td></tr><tr><td>Infer</td><td>scripts/stats_inferential.py</td><td>analysis/inferential.json</td><td>29a8f465cb4ebc3a</td></tr><tr><td>Decide figures</td><td>scripts/chart_decision.py</td><td>analysis/chart_decisions.json</td><td>a58679b9f16cd6a8</td></tr><tr><td>Render figures</td><td>scripts/render_chart.py</td><td>charts/*.png</td><td>4f3ae11be2a4b262</td></tr><tr><td>Assemble</td><td>scripts/assemble_report.py</td><td>report.md / report.pdf</td><td>self-referential -- see report_build.json</td></tr></tbody></table>
 <p>A document cannot contain its own hash, so the hash of <code>report.md</code> and <code>report.pdf</code> is recorded in <code>report_build.json</code> rather than on this page. Every other hash above was computed from the artifact as it exists now.</p>
 <ul>
-<li><strong>Interpreter</strong>: Python 3.13.15 on Windows-11-10.0.26200-SP0</li>
+<li><strong>Interpreter</strong>: Python 3.13.15 on Windows-11-10.0.26300-SP0</li>
 <li><strong>Libraries</strong>: numpy 2.4.6, pandas 3.0.3, scipy 1.18.1</li>
-<li><strong>Pipeline code</strong>: data-master commit <code>af2f072b4ce9</code> (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.</li>
+<li><strong>Pipeline code</strong>: data-master commit <code>fa94dd3b640e</code> -- this report names the exact code that produced every number in it.</li>
+<li><strong>Exact versions</strong>: <code>lockfile.txt</code> beside this report pins every dependency to the version that ran.</li>
 <li><strong>Random seeds</strong>: 42 -- every resampling interval is seeded, so it reproduces exactly.</li>
 <li><strong>Columns any operation was permitted to touch</strong>: <code>age_years</code>, <code>minutes_spent</code></li>
 </ul>
 <ul>
 <li><strong>PDF backend</strong>: <code>reportlab</code>. The page count, byte count and sha256 of the delivered PDF are recorded in <code>report_build.json</code> under <code>pdf</code>; the probe that established this backend is under <code>pdf_probe</code>. They are not printed here because a document cannot contain its own hash, and a page count measured before the last line changed is not the page count of the file you are reading.</li>
 </ul>
-<p>The data contains non-Latin characters, so the renderer was asked for a CJK-capable font; one was embedded.</p>
 <h2>7. Figures</h2>
 <p>Each figure carries one argument and its title states that argument as a finding computed from the data rather than as a topic label. The chart types considered and rejected are listed under each one, because choosing a chart is itself a claim about what matters.</p>
 <h3>Figure 1 -- 2 of 2 measured variables are skewed, so the analyses below summarise them by median rather than mean</h3>
@@ -208,7 +208,7 @@ footer {
 <li>It does not claim any mechanism for the missingness it reports; the screening test in 2.3 is a description, not a diagnosis.</li>
 </ul>
 <hr>
-<p>*End of report. Generated 2026-12-03 02:04 太平洋标准时间(墨西哥) by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in <code>report_build.json</code>; the gate verdict, including anything that failed, is in <code>audit/final_audit.md</code>.*</p>
+<p>*End of report. Generated 2026-12-19 01:51 UTC-0800 by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in <code>report_build.json</code>; the gate verdict, including anything that failed, is in <code>audit/final_audit.md</code>.*</p>
 </main>
 <footer>This file is an export of <code>report.md</code> from a data-master run. The Markdown, the PDF and the machine-readable evidence in the run directory remain the records of account.</footer>
 </body>

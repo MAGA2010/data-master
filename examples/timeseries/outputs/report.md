@@ -1,6 +1,6 @@
 # Sensor stability review
 
-_Profile report with descriptive time-series statistics, generated 2026-10-18 17:39 中国标准时间 by `scripts/assemble_profile_report.py` from the artifacts listed in `report_build.json`. The statistics below are descriptive and screening only -- no forecast, no causal claim._
+_Profile report with descriptive time-series statistics, generated 2026-12-19 01:53 UTC-0800 by `scripts/assemble_profile_report.py` from the artifacts listed in `report_build.json`. The statistics below are descriptive and screening only -- no forecast, no causal claim._
 
 ## Executive summary
 
@@ -84,7 +84,7 @@ Autocorrelation: lags exceeding the white-noise bounds are **none** (ACF) and **
 
 ## 5. Reproducibility
 
-The run used Python 3.13.15 on Windows-11-10.0.26200-SP0. The profile and route JSON are the evidence for every statement in this report; their hashes and the PDF backend trail are stored in `report_build.json`.
+The run used Python 3.13.15 on Windows-11-10.0.26300-SP0. The profile and route JSON are the evidence for every statement in this report; their hashes and the PDF backend trail are stored in `report_build.json`.
 
 ## 6. Open questions
 

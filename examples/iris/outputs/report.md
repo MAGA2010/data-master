@@ -1,6 +1,6 @@
 # Iris morphometrics -- Statistical Report
 
-> **Template**: nature | **Generated**: 2026-12-03 02:03 太平洋标准时间(墨西哥) | **Pipeline**: data-master
+> **Template**: nature | **Generated**: 2026-12-19 01:50 UTC-0800 | **Pipeline**: data-master
 > **Raw input**: `iris_dirty.csv` (sha256 `d5e5668ecd92e4d3...`) | **Analysed file**: `cleaned.csv`
 > **Rows**: 158 raw -> 158 analysed | **Columns**: 7 | **Modality**: tabular
 > **Independent unit**: no --unit-key given; the row is assumed to be the independent unit, and every test below inherits that assumption
@@ -213,14 +213,14 @@ Every number above is traceable to a script. Nothing in this report was typed by
 
 A document cannot contain its own hash, so the hash of `report.md` and `report.pdf` is recorded in `report_build.json` rather than on this page. Every other hash above was computed from the artifact as it exists now.
 
-- **Interpreter**: Python 3.13.15 on Windows-11-10.0.26200-SP0
+- **Interpreter**: Python 3.13.15 on Windows-11-10.0.26300-SP0
 - **Libraries**: numpy 2.4.6, pandas 3.0.3, scipy 1.18.1
-- **Pipeline code**: data-master commit `af2f072b4ce9` (working tree was dirty; the commit alone does not reproduce it) -- this report names the exact code that produced every number in it.
+- **Pipeline code**: data-master commit `fa94dd3b640e` -- this report names the exact code that produced every number in it.
+- **Exact versions**: `lockfile.txt` beside this report pins every dependency to the version that ran.
 - **Random seeds**: 42 -- every resampling interval is seeded, so it reproduces exactly.
 - **Columns any operation was permitted to touch**: `petal_length_cm`, `petal_width_cm`, `sepal_length_cm`, `sepal_width_cm`, `species`, `species_code`
 
 - **PDF backend**: `reportlab`. The page count, byte count and sha256 of the delivered PDF are recorded in `report_build.json` under `pdf`; the probe that established this backend is under `pdf_probe`. They are not printed here because a document cannot contain its own hash, and a page count measured before the last line changed is not the page count of the file you are reading.
-  The data contains non-Latin characters, so the renderer was asked for a CJK-capable font; one was embedded.
 ## 7. Figures
 
 Each figure carries one argument and its title states that argument as a finding computed from the data rather than as a topic label. The chart types considered and rejected are listed under each one, because choosing a chart is itself a claim about what matters.
@@ -476,4 +476,4 @@ Of these, 4 are already reflected as caveats in section 5.
 
 ---
 
-*End of report. Generated 2026-12-03 02:03 太平洋标准时间(墨西哥) by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in `report_build.json`; the gate verdict, including anything that failed, is in `audit/final_audit.md`.*
+*End of report. Generated 2026-12-19 01:50 UTC-0800 by data-master. The raw input was never modified: every value above was read from the cleaned file or from a recorded artifact. Each number is registered in `report_build.json`; the gate verdict, including anything that failed, is in `audit/final_audit.md`.*

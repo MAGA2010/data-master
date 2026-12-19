@@ -1,6 +1,6 @@
 # Final audit -- Iris morphometrics
 
-_Generated 2026-12-03 02:03 太平洋标准时间(墨西哥) by scripts/final_audit.py from the artifacts on disk. This audit reads the report; it does not trust it._
+_Generated 2026-12-19 01:50 UTC-0800 by scripts/final_audit.py from the artifacts on disk. This audit reads the report; it does not trust it._
 
 **Verdict: NOT SUBMISSION-READY**
 
@@ -65,7 +65,7 @@ Blocking issues:
 | at least one caveat | **PASS** | 7 caveat(s) |
 | figure title / caption / body | **PASS** | all 3 figure(s) carry title, caption and a three-part body |
 | number provenance | **PASS** | 11 registered claim(s) in report_build.json |
-| PDF delivered | **PASS** | backend reportlab, 483885 bytes |
+| PDF delivered | **PASS** | backend reportlab, 482741 bytes |
 | writer self-audit | **PASS** | 0 forbidden phrases in the writer's own scan |
 
 ## Journal routing

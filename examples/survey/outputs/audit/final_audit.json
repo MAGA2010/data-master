@@ -1,6 +1,6 @@
 {
   "title": "Synthetic survey responses",
-  "generated": "2026-12-03 02:04 太平洋标准时间(墨西哥)",
+  "generated": "2026-12-19 01:51 UTC-0800",
   "template": "nature",
   "verdict": "SUBMISSION-READY",
   "gates": [
@@ -95,7 +95,7 @@
     {
       "check": "PDF delivered",
       "status": "PASS",
-      "detail": "backend reportlab, 197792 bytes"
+      "detail": "backend reportlab, 196645 bytes"
     },
     {
       "check": "writer self-audit",

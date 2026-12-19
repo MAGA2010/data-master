@@ -1,6 +1,6 @@
 # Final audit -- Synthetic survey responses
 
-_Generated 2026-12-03 02:04 太平洋标准时间(墨西哥) by scripts/final_audit.py from the artifacts on disk. This audit reads the report; it does not trust it._
+_Generated 2026-12-19 01:51 UTC-0800 by scripts/final_audit.py from the artifacts on disk. This audit reads the report; it does not trust it._
 
 **Verdict: SUBMISSION-READY**
 
@@ -60,7 +60,7 @@ No mandatory gate failed. Warnings below are disclosed limits, not hidden failur
 | at least one caveat | **PASS** | 3 caveat(s) |
 | figure title / caption / body | **PASS** | all 2 figure(s) carry title, caption and a three-part body |
 | number provenance | **PASS** | 4 registered claim(s) in report_build.json |
-| PDF delivered | **PASS** | backend reportlab, 197792 bytes |
+| PDF delivered | **PASS** | backend reportlab, 196645 bytes |
 | writer self-audit | **PASS** | 0 forbidden phrases in the writer's own scan |
 
 ## Journal routing

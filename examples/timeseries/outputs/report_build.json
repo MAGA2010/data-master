@@ -3,9 +3,19 @@
   "title": "Sensor stability review",
   "mode": "profile-only with descriptive time-series statistics",
   "timeseries": "D:\\数据处理 skill\\examples\\timeseries\\outputs\\analysis\\timeseries.json",
-  "generated": "2026-10-18T17:39:23.162298+08:00",
+  "generated": "2026-12-19T01:53:07.921103-08:00",
   "report_md": "D:\\数据处理 skill\\examples\\timeseries\\outputs\\report.md",
-  "report_md_sha256": "361e76b2a50c53586bf96a5965b677366ec42a3a55391bbcc5be2f764dccf86a",
+  "report_md_sha256": "c700057f9fc09167f56a53efc17c83fddb21f26cd38ed41a83cc3104f0f9deec",
+  "report_html": "D:\\数据处理 skill\\examples\\timeseries\\outputs\\report.html",
+  "html": {
+    "path": "D:\\数据处理 skill\\examples\\timeseries\\outputs\\report.html",
+    "bytes": 208014,
+    "source_md": "D:\\数据处理 skill\\examples\\timeseries\\outputs\\report.md",
+    "source_md_sha256": "9c0719e4e8c2eaf05da07a39cb421317d95dfa8a643908ba27b2401b1199f319",
+    "images_embedded": 1,
+    "images_missing": [],
+    "self_contained": true
+  },
   "report_pdf": "D:\\数据处理 skill\\examples\\timeseries\\outputs\\report.pdf",
   "pdf": {
     "pdf_written": true,
@@ -13,23 +23,23 @@
     "attempts": [
       {
         "tier": "reportlab",
-        "interpreter": "C:\\Users\\华为\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
-        "in_process": false,
+        "interpreter": "C:\\Users\\华为\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "in_process": true,
         "ok": true
       }
     ],
-    "sha256": "837150edf53d06fe96985508960dd9f1bcd81b5274bfd6144065a120f882bcab",
-    "reportlab_version": "4.4.9",
+    "sha256": "2814c53699faad7017c3e7d7b89ff33882cf0e152c73291f23de6559e7800e21",
+    "reportlab_version": "5.0.1",
     "pages": 4,
-    "bytes": 171890,
-    "cjk_font_embedded": true,
-    "cjk_font_available": true,
-    "cjk_text_present": true
+    "bytes": 170886,
+    "cjk_font_embedded": false,
+    "cjk_font_available": false,
+    "cjk_text_present": false
   },
   "profile": "D:\\数据处理 skill\\examples\\timeseries\\outputs\\analysis\\profile.json",
-  "profile_sha256": "a522391b87d2f32b742a69e6dc2415631b477dc47de40c9e496e84c49d8bdb81",
+  "profile_sha256": "c7e2bf4061fbe465c72aee4dbd95771472cfbd3b7787b6d77aba07fbbc476126",
   "route": "D:\\数据处理 skill\\examples\\timeseries\\outputs\\route.json",
-  "route_sha256": "ed7d868f71c9e4bd4290d0f885e750f7a5378bb2c59c95ec0dac791d45745a62",
+  "route_sha256": "f9216df5e53fd71f37db28d6843289527be5a357c52dd2bc7bd7cf5d73f3a3aa",
   "provenance": [
     {
       "kind": "profile",
