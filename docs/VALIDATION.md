@@ -16,7 +16,7 @@ python tests/test_scope_provenance.py
 python tests/test_distribution.py
 npm test
 python -X utf8 "$CODEX_HOME/skills/.system/skill-creator/scripts/quick_validate.py" .
-python scripts/package_skill.py --out dist/data-master-0.3.0.skill
+python scripts/package_skill.py --out dist/data-master-0.4.0.skill
 ```
 
 | Suite | Evidence provided | Limit |
@@ -56,7 +56,7 @@ python -m pip wheel . --no-deps --wheel-dir dist
 ```
 
 No upload occurs. Install the resulting wheel into a test environment before
-publishing. This package is versioned as `0.3.0`; a Git tag, hosted release and
+publishing. This package is versioned as `0.4.0`; a Git tag, hosted release and
 PyPI upload are separate actions. The installed CLI is an entry point for the
 same standalone scripts used by the skill, not an independent analysis engine.
 

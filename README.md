@@ -23,7 +23,7 @@ standalone cross-platform CLI.
 Requires Node.js 20+ and Python 3.11+.
 
 ```bash
-npm install -g github:MAGA2010/data-master#v0.3.0
+npm install -g github:MAGA2010/data-master#v0.4.0
 data-master setup
 data-master skill install
 data-master demo --out outputs/first-demo

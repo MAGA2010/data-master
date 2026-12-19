@@ -29,7 +29,7 @@ evidence.
 >
 > The repository includes five synthetic failure-case studies, Windows/Linux CI
 > on Python 3.11–3.15, macOS distribution coverage, an evaluation dashboard, and
-> a v0.3.0 release with a wheel,
+> a v0.4.0 release with a wheel,
 > npm archive, `.skill` archive, and checksums.
 >
 > Repository: https://github.com/MAGA2010/data-master
@@ -74,9 +74,9 @@ evidence.
 > cleaning decision, uses unit-aware statistics, runs sensitivity checks, and
 > produces machine-verifiable evidence alongside the PDF.
 >
-> Version 0.3.0 includes one-command GitHub installation, five reproducible
-> case studies, an evaluation dashboard, Windows/Linux CI, macOS distribution
-> coverage, and signed-by-checksum
+> Version 0.4.0 includes one-command GitHub installation, five reproducible
+> case studies, an evaluation dashboard, Windows/Linux CI on Python 3.11–3.15,
+> macOS distribution coverage, read-only SQLite inputs, and signed-by-checksum
 > release artifacts.
 >
 > Explore it or contribute a failure case: https://github.com/MAGA2010/data-master
@@ -87,7 +87,7 @@ evidence.
 
 > I built data-master: an open-source Codex skill + CLI that turns messy datasets
 > into auditable PDF reports. Reproducible cleaning, unit-aware stats, sensitivity
-> checks, and evidence you can verify. v0.3.0: https://github.com/MAGA2010/data-master
+> checks, and evidence you can verify. v0.4.0: https://github.com/MAGA2010/data-master
 
 ## Maintainer outreach
 
@@ -101,7 +101,7 @@ Use this short note only when a project or community is directly relevant.
 ## Links to rotate
 
 - Repository: https://github.com/MAGA2010/data-master
-- Release: https://github.com/MAGA2010/data-master/releases/tag/v0.3.0
+- Release: https://github.com/MAGA2010/data-master/releases/tag/v0.4.0
 - Date-or-number benchmark: https://github.com/MAGA2010/data-master/blob/main/docs/case-studies/identifier-traps.md#benchmark-date-or-number
 - Synthetic survey: https://github.com/MAGA2010/data-master/blob/main/docs/case-studies/survey-data.md
 - Evaluation: https://github.com/MAGA2010/data-master/blob/main/EVALUATION.md
