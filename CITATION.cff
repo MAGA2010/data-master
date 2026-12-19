@@ -9,7 +9,7 @@ repository-code: "https://github.com/MAGA2010/data-master"
 url: "https://github.com/MAGA2010/data-master"
 license: MIT
 version: 0.4.0
-date-released: 2026-12-18
+date-released: 2026-12-19
 keywords:
   - reproducible research
   - data analysis

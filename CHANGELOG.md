@@ -2,7 +2,7 @@
 
 All notable changes are recorded here. The project follows semantic versioning.
 
-## [0.4.0] - 2026-12-18
+## [0.4.0] - 2026-12-19
 
 ### Added
 
