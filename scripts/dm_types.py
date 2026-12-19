@@ -374,6 +374,30 @@ def source_spec(path, read_mode: str = "text") -> dict:
     }
 
 
+def _read_only_uri(path: "pathlib.Path") -> str:
+    """A file: URI that opens an existing database without write access.
+
+    sqlite3's default connection is read-write, and closing it checkpoints a
+    write-ahead log into the database file and deletes the log. Reading a
+    database that was handed over together with its log therefore returned
+    different bytes and one file fewer. The URI is assembled here instead of
+    being taken from Path.as_uri() as is, because as_uri() writes a UNC path
+    (//server/share/x) as the authority (file://server/share/x): SQLite
+    rejects every authority but "localhost", and reads that one as a local
+    path. Two extra slashes keep the server name inside the path.
+    """
+    absolute = path.resolve()
+    native = str(absolute)
+    if native.startswith("\\\\?\\"):
+        # Extended-length prefix; as_uri() cannot represent it.
+        native = "\\\\" + native[8:] if native[4:8].upper() == "UNC\\" else native[4:]
+        absolute = pathlib.Path(native)
+    uri = absolute.as_uri()
+    if absolute.as_posix().startswith("//"):
+        uri = "file:////" + uri[len("file://"):]
+    return uri + "?mode=ro"
+
+
 def read_table(path, read_mode: str = "text") -> "pd.DataFrame":
     """Load a table without letting the reader silently reinterpret the data.
 
@@ -390,7 +414,9 @@ def read_table(path, read_mode: str = "text") -> "pd.DataFrame":
     if ext in (".jsonl", ".ndjson"):
         return pd.read_json(p, lines=True)
     if ext in (".sqlite", ".sqlite3", ".db"):
-        conn = sqlite3.connect(str(p))
+        # Never written to, so the input is left as found. A logged database
+        # is read through its log; SQLite may add a -shm index file beside it.
+        conn = sqlite3.connect(_read_only_uri(p), uri=True)
         try:
             tables = pd.read_sql_query(
                 "SELECT name FROM sqlite_master WHERE type = 'table' "

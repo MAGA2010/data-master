@@ -24,6 +24,11 @@ please open a private security advisory rather than a public issue.
 
 - `.parquet` and `.feather` are read through `pyarrow`; a malicious file could
   exploit a parser vulnerability in that library. Keep `pyarrow` patched.
+- `.sqlite`, `.sqlite3` and `.db` inputs are opened read-only through Python's
+  `sqlite3`; loadable extensions are never enabled. A database handed over
+  with its write-ahead log is read through that log and left as found. SQLite
+  may add a `-shm` index file beside a logged database; the input itself is
+  not written.
 - The PDF cascade invokes a locally installed browser (`msedge`/`chrome`) with a
   temporary user-data directory. It does not navigate to a URL; it prints a local
   HTML file.

@@ -1,7 +1,9 @@
 """SQLite is a first-class, auditable single-table input."""
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 import sqlite3
 from pathlib import Path
 import subprocess
@@ -13,6 +15,49 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from dm_types import read_table, source_spec  # noqa: E402
+
+
+def _digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _snapshot(database: Path) -> dict:
+    """Every file beside the database, by content and size."""
+    return {p.name: (_digest(p), p.stat().st_size)
+            for p in sorted(database.parent.iterdir())}
+
+
+def _hand_over_logged_database(root: Path) -> Path:
+    """A database copied while the application writing it was still open.
+
+    Nothing has checkpointed the write-ahead log, so the rows exist only in
+    the -wal file. This is what a database looks like when it is copied off a
+    running system instead of exported, and it belongs to whoever handed it
+    over: reading it must not fold the log into the file or remove it.
+    """
+    live = root / "live.sqlite"
+    writer = sqlite3.connect(live)
+    try:
+        writer.execute("PRAGMA journal_mode=WAL")
+        writer.execute("CREATE TABLE measurements (subject TEXT, response REAL)")
+        writer.executemany("INSERT INTO measurements VALUES (?, ?)",
+                           [("S%03d" % i, i * 0.5) for i in range(200)])
+        writer.commit()
+        # spaces, non-ASCII text and both URI delimiters in the directory name
+        handed = root / "hand ed 数据 #100%25"
+        handed.mkdir()
+        for suffix in ("", "-wal"):
+            shutil.copy(str(live) + suffix, handed / ("study.sqlite" + suffix))
+    finally:
+        writer.close()
+    return handed / "study.sqlite"
+
+
+def _assert_untouched(test: unittest.TestCase, database: Path, before: dict) -> None:
+    after = _snapshot(database)
+    for name, (digest, size) in before.items():
+        test.assertIn(name, after, "reading removed %s" % name)
+        test.assertEqual(after[name], (digest, size), "reading rewrote %s" % name)
 
 
 class SQLiteInput(unittest.TestCase):
@@ -67,6 +112,57 @@ class SQLiteInput(unittest.TestCase):
             self.make_db(db, extra_table=True)
             with self.assertRaisesRegex(ValueError, "exactly one user table"):
                 read_table(db)
+
+
+class RawInputPreserved(unittest.TestCase):
+    """Reading is reading: the database comes back exactly as it was handed over."""
+
+    def test_database_and_write_ahead_log_are_left_as_found(self):
+        with tempfile.TemporaryDirectory() as td:
+            db = _hand_over_logged_database(Path(td))
+            before = _snapshot(db)
+            self.assertEqual(sorted(before), ["study.sqlite", "study.sqlite-wal"])
+
+            frame = read_table(db)
+
+            self.assertEqual(len(frame), 200, "the rows held in the log were not read")
+            _assert_untouched(self, db, before)
+
+    def test_a_missing_database_is_reported_not_created(self):
+        with tempfile.TemporaryDirectory() as td:
+            missing = Path(td) / "study.sqlite"
+            with self.assertRaises(sqlite3.OperationalError):
+                read_table(missing)
+            self.assertFalse(missing.exists(), "reading created an empty database")
+
+    def test_standalone_replay_reads_the_same_rows_and_leaves_them_as_found(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            db = _hand_over_logged_database(root)
+            before = _snapshot(db)
+            cleaned = root / "cleaned"
+            for cmd in (
+                ["profile_tabular.py", "--in", str(db), "--out", str(root / "profile.json")],
+                ["cleaning_plan.py", "--profile", str(root / "profile.json"),
+                 "--out", str(root / "cleaning_plan.json")],
+                ["execute_cleaning.py", "--in", str(db),
+                 "--plan", str(root / "cleaning_plan.json"), "--out", str(cleaned)],
+            ):
+                proc = subprocess.run(
+                    [sys.executable, str(ROOT / "scripts" / cmd[0])] + cmd[1:],
+                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=120,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            _assert_untouched(self, db, before)
+
+            replayed = root / "replayed.csv"
+            proc = subprocess.run(
+                [sys.executable, str(next(cleaned.glob("clean_*.py"))), str(replayed)],
+                cwd=root, capture_output=True, text=True, encoding="utf-8", timeout=120,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertEqual(replayed.read_bytes(), (cleaned / "cleaned.csv").read_bytes())
+            _assert_untouched(self, db, before)
 
 
 if __name__ == "__main__":

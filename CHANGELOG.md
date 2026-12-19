@@ -88,6 +88,14 @@ All notable changes are recorded here. The project follows semantic versioning.
   link targets through as clickable hrefs. Schemes outside the allowlist are
   now rendered as plain text with the URL visible; relative artifact paths,
   http(s) and mailto links are unaffected.
+- Reading a SQLite input rewrote it. The database was opened read-write, and
+  closing that connection checkpoints a write-ahead log into the database
+  file and deletes the log, so a database handed over together with its
+  `-wal` file came back with different bytes and one file fewer, and nothing
+  reported it. Inputs are now opened read-only: the log is read but never
+  checkpointed, a path that does not exist is reported as such instead of as
+  a database containing no tables, and UNC and extended-length paths still
+  resolve (`tests/test_sqlite_input.py`).
 
 ## [0.3.0] - 2026-10-20
 
