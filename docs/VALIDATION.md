@@ -13,6 +13,7 @@ python tests/test_timeseries_holds.py
 python tests/test_string_hygiene.py
 python tests/test_sqlite_input.py
 python tests/test_scope_provenance.py
+python tests/test_run_provenance.py
 python tests/test_distribution.py
 npm test
 python -X utf8 "$CODEX_HOME/skills/.system/skill-creator/scripts/quick_validate.py" .
@@ -29,6 +30,7 @@ python scripts/package_skill.py --out dist/data-master-0.4.0.skill
 | Survey case | Zero-padded identifiers stay text, -999 codes surface as an impossible-value hold, labels survive unencoded, blanks stay missing | One synthetic fixture; no real survey instrument semantics |
 | Time-series holds | A timestamp column that never spans two instants is refused with that reason; a too-short numeric series is refused with the sample-size fact | Two refusal shapes; irregular-but-estimable sampling is not covered |
 | Scope provenance | Gate 1 rejects an edited scope claim with and without the run ledger; a genuine run shared without its ledger is reported as unverifiable; the answers template exists for a clean exploratory run and upgrades the scope when filled | One fixture; does not model a ledger that is itself rewritten |
+| Run provenance | A run that writes inside a clean repository reports clean code in its ledger, report and lockfile; a real uncommitted change is still reported; the report names the lockfile the run exports | The pipeline copied into one temporary repository; an installed wheel's package-version fallback is the distribution suite's concern |
 | SQLite input | A single-table database is read through its declared schema and routes as tabular; multiple tables fail; a database handed over with its write-ahead log is read through the log and left byte-identical by the pipeline and by the standalone replay; a closed WAL database is read without creating files beside it; a crashed writer's journal is refused, not rolled back; a missing path is reported, not created | Read-only access through Python's `sqlite3`; other database engines are not inputs |
 | Distribution | Build a wheel, install into a venv, invoke the actual console command outside the checkout, run the bundled demo, verify and resume | Scientific dependencies are inherited from the test environment; this does not test clean dependency resolution |
 | npm launcher | Pack and install the actual tarball outside the checkout, execute through npm, run the demo and verify/resume; check argument forwarding and setup failure recovery | Integration uses an existing Python environment; setup orchestration is tested without downloading the scientific stack |
@@ -41,10 +43,10 @@ regression matrix covers Windows and Linux with Python 3.11 through 3.15.
 Every version in the matrix runs the invariant, numerical-reference,
 string-hygiene and SQLite suites and the one-command iris example with its
 audit assertions. The end-to-end suites (HTML export, date-number ambiguity,
-survey case, time-series holds, scope provenance) run on 3.13 and on 3.15, the
-newest release, so a new Python is exercised from its first CI run instead of
-waiting for the anchor to move; the wheel test, the integrity suite and the
-npm launcher run on 3.13 only. The macOS job is the same
+survey case, time-series holds, scope and run provenance) run on 3.13 and on
+3.15, the newest release, so a new Python is exercised from its first CI run
+instead of waiting for the anchor to move; the wheel test, the integrity suite
+and the npm launcher run on 3.13 only. The macOS job is the same
 `tests/test_distribution.py` suite as the other platforms; a macOS-specific
 failure is a bug in the distribution, not a platform note to route around, so
 none is currently documented.

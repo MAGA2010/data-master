@@ -417,7 +417,8 @@ def export_lockfile(outdir: Path) -> Path:
         "# data-master lockfile -- exact versions that produced this run's artifacts.",
         "# Install with the project's virtual-environment interpreter: python -m pip install -r lockfile.txt",
     ]
-    prov = pipeline_provenance(ROOT)
+    # measured again here, but never counting this run's own output
+    prov = pipeline_provenance(ROOT, exclude=outdir)
     if prov.get("git_commit"):
         lines.append("# pipeline commit: %s%s" % (
             prov["git_commit"], " (dirty working tree)" if prov.get("git_dirty") else ""))
@@ -940,13 +941,18 @@ def run_full_tabular(pipe: Pipeline, input_path: Path, outdir: Path,
     if code:
         return code
 
-    code = pipe.run("report", [
+    report_cmd = [
         sys.executable, str(HERE / "assemble_report.py"),
         "--raw", str(input_path), "--outdir", str(outdir),
         "--title", str(options["title"]), "--template", str(options["report"]),
         "--pdf-backend", str(options["pdf_backend"]),
-    ], [report_path, outdir / "report_build.json", outdir / "report.pdf",
-        outdir / "report.html", outdir / "executive_summary.md"])
+    ]
+    if options.get("export_lockfile"):
+        # the lockfile is written after the report, so the report is told
+        report_cmd.append("--lockfile")
+    code = pipe.run("report", report_cmd,
+                    [report_path, outdir / "report_build.json", outdir / "report.pdf",
+                     outdir / "report.html", outdir / "executive_summary.md"])
     if code:
         return code
 
@@ -1033,7 +1039,7 @@ def fresh_state(args, state_path: Path) -> Tuple[Dict[str, Any], Path]:
     state = new_state(meta, outdir, options)
     # the code that produced this run is part of the evidence, not an
     # environment detail: a resume on a different commit must be visible
-    state["pipeline"] = pipeline_provenance(ROOT)
+    state["pipeline"] = pipeline_provenance(ROOT, exclude=outdir)
     state["answers"] = answers_fingerprint(options.get("answers"))
     input_evidence = meta.get("paths") or [meta["path"]]
     record_stage(state, "input", "completed", evidence=input_evidence,
@@ -1085,7 +1091,8 @@ def prepare_resume(state: Dict[str, Any], options: Dict[str, Any]) -> None:
                 log("%s: evidence changed; dependent stages will re-run" % stage)
                 break
     state["execution_context"] = current
-    state["pipeline"] = pipeline_provenance(ROOT)
+    state["pipeline"] = pipeline_provenance(
+        ROOT, exclude=Path(state["outdir"]) if state.get("outdir") else None)
 
 
 def refresh_answers(state: Dict[str, Any], options: Dict[str, Any]) -> None:

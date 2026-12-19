@@ -350,12 +350,33 @@ def stage_summary(state: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def pipeline_provenance(root: Path) -> Dict[str, Any]:
+def _dirty_status_args(root: Path, exclude: Optional[Path]) -> List[str]:
+    """`git status` arguments that leave everything under `exclude` out."""
+    args = ["status", "--porcelain"]
+    if exclude is None:
+        return args
+    try:
+        relative = Path(exclude).resolve().relative_to(root.resolve())
+    except (ValueError, OSError):
+        return args                 # outside the repository: nothing to leave out
+    if relative.parts:
+        # literal: a directory named "data [1]" is a path, not a pattern
+        args += ["--", ".", ":(exclude,literal)%s" % relative.as_posix()]
+    return args
+
+
+def pipeline_provenance(root: Path, exclude: Optional[Path] = None) -> Dict[str, Any]:
     """Identify the code that produced this run, not just the data.
 
     A report that says "re-run scripts/run_pipeline.py" is reproducible only
     against the exact code that ran. The README asks users to cite the commit;
     this records it so the citation does not depend on the user remembering.
+
+    `exclude` is the run's own output directory. Its files are left out of the
+    dirty check wherever in the run this is called: a run that writes inside
+    the repository makes `git status` non-empty by itself, and a report or
+    lockfile written at the end of such a run would otherwise describe clean
+    code as "dirty" and tell readers the commit does not reproduce it.
     """
     root = Path(root)
     try:
@@ -373,13 +394,17 @@ def pipeline_provenance(root: Path) -> Dict[str, Any]:
         if Path(_git("rev-parse", "--show-toplevel")).resolve() != root.resolve():
             raise RuntimeError("runtime is not the repository root")
         commit = _git("rev-parse", "HEAD")
-        status = _git("status", "--porcelain")
+        status = _git(*_dirty_status_args(root, exclude))
         branch = _git("rev-parse", "--abbrev-ref", "HEAD")
         describe = ""
         try:
             describe = _git("describe", "--tags", "--always", "--dirty")
         except Exception:
             pass
+        if describe.endswith("-dirty") and not status:
+            # describe cannot leave a directory out, so what it saw was the
+            # run's own output; the filtered status is the claim about code.
+            describe = describe[: -len("-dirty")]
         return {
             "git_commit": commit,
             "git_branch": branch,

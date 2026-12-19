@@ -16,8 +16,8 @@ All notable changes are recorded here. The project follows semantic versioning.
   Windows/Linux matrix runs Python 3.11 through 3.15 instead of stopping at
   3.13. 3.13 stays the anchor that runs every suite; the newest release also
   runs the end-to-end suites (HTML export, date-number ambiguity, survey,
-  time-series holds, scope provenance), so each new Python is tested from its
-  first release. The supported versions stated in the README and the
+  time-series holds, scope and run provenance), so each new Python is tested
+  from its first release. The supported versions stated in the README and the
   evaluation dashboard, and the `pyproject.toml` classifiers, are the ones
   this matrix proves.
 
@@ -104,6 +104,16 @@ All notable changes are recorded here. The project follows semantic versioning.
   language (`2026-12-18 20:47 太平洋标准时间(墨西哥)` on a Chinese-language
   Windows), so the same run read differently from one computer to the next.
   They now carry a numeric UTC offset.
+- Every report and lockfile of a run whose output directory sits inside the
+  repository called the pipeline code dirty. `git status` counted the run's
+  own freshly written outputs, so the report told readers "the commit alone
+  does not reproduce it" about a clean checkout and the lockfile header said
+  "(dirty working tree)". The dirty check now leaves the output directory out
+  wherever it is taken -- ledger, report and lockfile -- and a real
+  uncommitted change to the code is still reported. The report also names the
+  lockfile a run exports; that file is written after the report, so a first
+  run in an empty directory never mentioned it
+  (`tests/test_run_provenance.py`).
 
 ## [0.3.0] - 2026-10-20
 

@@ -1119,7 +1119,9 @@ class ReportBuilder:
                       " (working tree was dirty; the commit alone does not "
                        "reproduce it)" if prov.get("git_dirty") else ""))
         lockfile = ctx.get("outdir") / "lockfile.txt"
-        if lockfile.exists():
+        # A run says whether it exports the lockfile; a report rebuilt by hand
+        # from existing artifacts can only look for the file.
+        if ctx.get("export_lockfile") or lockfile.exists():
             self.w("- **Exact versions**: `lockfile.txt` beside this report pins "
                    "every dependency to the version that ran.")
         seeds = set()
@@ -1872,7 +1874,7 @@ def load_context(raw: Optional[str], outdir: Path, title: str,
     }
     try:
         from pipeline_state import pipeline_provenance
-        ctx["environment"]["pipeline"] = pipeline_provenance(HERE.parent)
+        ctx["environment"]["pipeline"] = pipeline_provenance(HERE.parent, exclude=outdir)
     except Exception:
         pass
     return ctx
@@ -1891,6 +1893,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                     choices=["auto", "reportlab", "fpdf2", "headless-browser"])
     ap.add_argument("--strict", action="store_true",
                     help="exit non-zero if the prose self-audit finds a forbidden phrase")
+    ap.add_argument("--lockfile", action="store_true",
+                    help="the run exports lockfile.txt beside the report; name it even "
+                         "though the file is written after this report")
     args = ap.parse_args(argv)
 
     outdir = Path(args.outdir)
@@ -1898,6 +1903,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("outdir not found: %s" % outdir, file=sys.stderr)
         return 2
     ctx = load_context(args.raw, outdir, args.title, args.template)
+    ctx["export_lockfile"] = args.lockfile
 
     missing = [k for k in ("profile", "descriptive", "inferential", "cleaning_run")
                if not ctx[k]]

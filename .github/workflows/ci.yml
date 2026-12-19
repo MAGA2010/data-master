@@ -41,7 +41,7 @@ jobs:
           python tests/test_string_hygiene.py
           python tests/test_sqlite_input.py
 
-      - name: HTML export, ambiguity, survey, time-series and scope suites
+      - name: HTML export, ambiguity, survey, time-series, scope and provenance suites
         if: matrix.python == '3.13' || matrix.python == '3.15'
         run: |
           python tests/test_html_export.py
@@ -49,6 +49,7 @@ jobs:
           python tests/test_survey_case.py
           python tests/test_timeseries_holds.py
           python tests/test_scope_provenance.py
+          python tests/test_run_provenance.py
 
       - name: Installed wheel outside the checkout
         if: matrix.python == '3.13'
