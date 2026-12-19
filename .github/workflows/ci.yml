@@ -14,12 +14,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.11", "3.12", "3.13"]
+        # 3.13 is the anchor that runs every suite; the newest release runs
+        # the end-to-end suites too, so "supported" rests on a full run there
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
 
@@ -40,7 +42,7 @@ jobs:
           python tests/test_sqlite_input.py
 
       - name: HTML export, ambiguity, survey, time-series and scope suites
-        if: matrix.python == '3.13'
+        if: matrix.python == '3.13' || matrix.python == '3.15'
         run: |
           python tests/test_html_export.py
           python tests/test_date_number_ambiguity.py
@@ -155,9 +157,9 @@ jobs:
     name: distribution / macos / py3.13
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
@@ -176,8 +178,8 @@ jobs:
     name: modality profilers
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: |
