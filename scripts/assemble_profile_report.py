@@ -266,7 +266,9 @@ def modality_findings(profile: Dict[str, Any]) -> List[str]:
 def build_markdown(profile: Dict[str, Any], route: Dict[str, Any],
                    title: str, timeseries: Optional[Dict[str, Any]] = None,
                    outdir: Optional[Path] = None) -> str:
-    generated = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z")
+    # Numeric offset, as in the full report: %Z is the generating machine's
+    # locale-specific zone name.
+    generated = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M UTC%z")
     branch_list = branches(profile)
     total_anomalies = sum(len(anomalies(b.get("profile") or {})) for b in branch_list)
     p1 = sum(
