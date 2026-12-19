@@ -5,7 +5,7 @@
 [![CI](https://github.com/MAGA2010/data-master/actions/workflows/ci.yml/badge.svg)](https://github.com/MAGA2010/data-master/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/MAGA2010/data-master)](https://github.com/MAGA2010/data-master/releases)
 [![GitHub stars](https://img.shields.io/github/stars/MAGA2010/data-master?style=flat)](https://github.com/MAGA2010/data-master/stargazers)
-[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-3776AB)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
 [![Codex Skill](https://img.shields.io/badge/Codex-skill-111827)](SKILL.md)
 
@@ -202,7 +202,7 @@ PyPI registries.
 - [Journal and EQUATOR routing](references/journal-reporting-standards.md)
 - [Current roadmap](ROADMAP.md)
 
-CI exercises Windows and Linux with Python 3.11, 3.12 and 3.13, and runs the
+CI exercises Windows and Linux with Python 3.11 through 3.15, and runs the
 distribution suite on Windows, Linux and macOS with Python 3.13. Numerical
 tests compare key methods with independent equations or reference
 implementations. Distribution tests build and install the actual wheel and npm

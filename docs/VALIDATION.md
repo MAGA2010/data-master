@@ -36,10 +36,17 @@ python scripts/package_skill.py --out dist/data-master-0.3.0.skill
 The wheel test also rejects accidental inclusion of user outputs and repository
 metadata, checks runtime-resource paths, and exercises paths containing spaces.
 CI runs distribution checks on Windows, Linux and macOS with Python 3.13; the
-existing regression matrix covers Windows and Linux with Python 3.11, 3.12 and
-3.13. The macOS job is the same `tests/test_distribution.py` suite as the other
-platforms; a macOS-specific failure is a bug in the distribution, not a
-platform note to route around, so none is currently documented.
+regression matrix covers Windows and Linux with Python 3.11 through 3.15.
+Every version in the matrix runs the invariant, numerical-reference,
+string-hygiene and SQLite suites and the one-command iris example with its
+audit assertions. The end-to-end suites (HTML export, date-number ambiguity,
+survey case, time-series holds, scope provenance) run on 3.13 and on 3.15, the
+newest release, so a new Python is exercised from its first CI run instead of
+waiting for the anchor to move; the wheel test, the integrity suite and the
+npm launcher run on 3.13 only. The macOS job is the same
+`tests/test_distribution.py` suite as the other platforms; a macOS-specific
+failure is a bug in the distribution, not a platform note to route around, so
+none is currently documented.
 
 To build an installable wheel locally:
 

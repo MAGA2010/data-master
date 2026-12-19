@@ -28,7 +28,7 @@ evidence.
 > refuse a “submission-ready” verdict.
 >
 > The repository includes five synthetic failure-case studies, Windows/Linux CI
-> on Python 3.11–3.13, macOS distribution coverage, an evaluation dashboard, and
+> on Python 3.11–3.15, macOS distribution coverage, an evaluation dashboard, and
 > a v0.3.0 release with a wheel,
 > npm archive, `.skill` archive, and checksums.
 >

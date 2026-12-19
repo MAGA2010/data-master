@@ -15,7 +15,7 @@ possible dataset.
 | Deliverable exports | `report.html` is a self-contained rendering of `report.md`; altered or missing exports fail verification | The Markdown subset the reports generate |
 | Held-conversion fixtures | Date-versus-number ambiguity and survey missing-codes surface as evidenced decisions, never silent conversions | One fixture per ambiguity shape |
 | Distribution | Wheel installation outside the checkout, console entry point, bundled resources and demo | Windows, Linux and macOS, Python 3.13 |
-| Compatibility | Core suite and examples | Windows and Linux, Python 3.11–3.13 |
+| Compatibility | Core suite and examples | Windows and Linux, Python 3.11–3.15 |
 | npm launcher | Packed tarball installation, argument safety, explicit setup, demo, verify, resume and skill installation | Node.js 22 in CI; Node.js 20+ supported |
 | Skill structure | Frontmatter, resource layout and unresolved placeholders | Official skill validator |
 

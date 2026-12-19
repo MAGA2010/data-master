@@ -10,6 +10,17 @@ All notable changes are recorded here. The project follows semantic versioning.
   audited tabular pipeline. Multi-table databases fail clearly instead of
   silently selecting a table; coverage is pinned by `tests/test_sqlite_input.py`.
 
+### Changed
+
+- CI uses `actions/checkout@v7` and `actions/setup-python@v7`, and the
+  Windows/Linux matrix runs Python 3.11 through 3.15 instead of stopping at
+  3.13. 3.13 stays the anchor that runs every suite; the newest release also
+  runs the end-to-end suites (HTML export, date-number ambiguity, survey,
+  time-series holds, scope provenance), so each new Python is tested from its
+  first release. The supported versions stated in the README and the
+  evaluation dashboard, and the `pyproject.toml` classifiers, are the ones
+  this matrix proves.
+
 ### Fixed
 
 - The analysis-scope check in Gate 1 could be bypassed by removing the run
@@ -36,7 +47,8 @@ All notable changes are recorded here. The project follows semantic versioning.
   resuming now reaches a confirmatory scope
   (`tests/test_scope_provenance.py`).
 - `tests/test_timeseries_holds.py` existed but was not run by CI; it and the
-  scope-provenance suite are now part of the Python 3.13 job.
+  scope-provenance suite are now part of the jobs for Python 3.13 and the
+  newest release.
 - All-missing text columns no longer crash profiling on pandas 3.1. Unicode
   normalization preserves the nullable string dtype in both the planning
   preview and cleaning execution. CI covers Python and Arrow string storage,
