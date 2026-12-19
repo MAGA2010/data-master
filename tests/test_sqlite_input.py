@@ -53,6 +53,48 @@ def _hand_over_logged_database(root: Path) -> Path:
     return handed / "study.sqlite"
 
 
+def _closed_wal_database(path: Path) -> None:
+    """A write-ahead-log database whose writer shut down properly: no log remains."""
+    conn = sqlite3.connect(path)
+    try:
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("CREATE TABLE measurements (subject TEXT, response REAL)")
+        conn.executemany("INSERT INTO measurements VALUES (?, ?)",
+                         [("S%03d" % i, i * 0.5) for i in range(50)])
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def _crashed_writer_database(root: Path) -> Path:
+    """A database copied while a large transaction was spilling into it.
+
+    The rollback journal beside it holds pages that the unfinished
+    transaction had already replaced. Rolling that journal back is how
+    SQLite recovers a crashed writer, and doing so rewrites the file.
+    """
+    live = root / "live.sqlite"
+    writer = sqlite3.connect(live)
+    try:
+        writer.execute("CREATE TABLE measurements (subject TEXT)")
+        writer.executemany("INSERT INTO measurements VALUES (?)",
+                           [("S%03d" % i,) for i in range(200)])
+        writer.commit()
+        writer.execute("PRAGMA cache_size=1")
+        writer.execute("BEGIN IMMEDIATE")
+        writer.executemany("INSERT INTO measurements VALUES (?)",
+                           [("X%04d" % i,) for i in range(3000)])
+        crashed = root / "crashed"
+        crashed.mkdir()
+        for suffix in ("", "-journal"):
+            shutil.copy(str(live) + suffix, crashed / ("study.sqlite" + suffix))
+    finally:
+        if writer.in_transaction:
+            writer.execute("ROLLBACK")
+        writer.close()
+    return crashed / "study.sqlite"
+
+
 def _assert_untouched(test: unittest.TestCase, database: Path, before: dict) -> None:
     after = _snapshot(database)
     for name, (digest, size) in before.items():
@@ -127,6 +169,30 @@ class RawInputPreserved(unittest.TestCase):
 
             self.assertEqual(len(frame), 200, "the rows held in the log were not read")
             _assert_untouched(self, db, before)
+
+    def test_a_closed_wal_database_is_read_without_leaving_files_beside_it(self):
+        with tempfile.TemporaryDirectory() as td:
+            db = Path(td) / "study.sqlite"
+            _closed_wal_database(db)
+            before = _snapshot(db)
+            self.assertEqual(sorted(before), ["study.sqlite"])
+
+            frame = read_table(db)
+
+            self.assertEqual(len(frame), 50)
+            self.assertEqual(_snapshot(db), before)
+
+    def test_a_database_left_mid_transaction_is_refused_not_recovered(self):
+        with tempfile.TemporaryDirectory() as td:
+            db = _crashed_writer_database(Path(td))
+            before = _snapshot(db)
+            self.assertGreater(before["study.sqlite-journal"][1], 0, "no journal was captured")
+
+            with self.assertRaisesRegex(ValueError,
+                                        r"unfinished transaction journal .*\(study\.sqlite-journal\)"):
+                read_table(db)
+
+            self.assertEqual(_snapshot(db), before, "refusing the read changed the input")
 
     def test_a_missing_database_is_reported_not_created(self):
         with tempfile.TemporaryDirectory() as td:

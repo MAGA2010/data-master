@@ -92,10 +92,14 @@ All notable changes are recorded here. The project follows semantic versioning.
   closing that connection checkpoints a write-ahead log into the database
   file and deletes the log, so a database handed over together with its
   `-wal` file came back with different bytes and one file fewer, and nothing
-  reported it. Inputs are now opened read-only: the log is read but never
-  checkpointed, a path that does not exist is reported as such instead of as
-  a database containing no tables, and UNC and extended-length paths still
-  resolve (`tests/test_sqlite_input.py`).
+  reported it. A rollback journal left by a crashed writer was rolled back
+  into the file the same way. Inputs are now opened without write access: a
+  database with no journal beside it is read as immutable, one with a
+  write-ahead log is read through the log and never checkpointed, and a
+  crashed writer's journal is refused with a message that says why. A path
+  that does not exist is reported as such instead of as a database containing
+  no tables, and UNC and extended-length paths still resolve
+  (`tests/test_sqlite_input.py`).
 
 ## [0.3.0] - 2026-10-20
 

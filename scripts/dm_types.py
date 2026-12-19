@@ -374,6 +374,15 @@ def source_spec(path, read_mode: str = "text") -> dict:
     }
 
 
+def _journal_beside(path: "pathlib.Path"):
+    """The write-ahead or rollback journal beside a database, if there is one."""
+    for suffix in ("-wal", "-journal"):
+        journal = path.with_name(path.name + suffix)
+        if journal.exists():
+            return journal
+    return None
+
+
 def _read_only_uri(path: "pathlib.Path") -> str:
     """A file: URI that opens an existing database without write access.
 
@@ -385,6 +394,12 @@ def _read_only_uri(path: "pathlib.Path") -> str:
     (//server/share/x) as the authority (file://server/share/x): SQLite
     rejects every authority but "localhost", and reads that one as a local
     path. Two extra slashes keep the server name inside the path.
+
+    A database with no journal beside it is complete as it stands, so it is
+    opened as immutable: no lock is taken and nothing is created next to it.
+    Reading through a journal needs the shared-memory index SQLite keeps in a
+    -shm file, so that case settles for plain read-only access and may leave
+    that index behind. The input itself is never written either way.
     """
     absolute = path.resolve()
     native = str(absolute)
@@ -395,7 +410,11 @@ def _read_only_uri(path: "pathlib.Path") -> str:
     uri = absolute.as_uri()
     if absolute.as_posix().startswith("//"):
         uri = "file:////" + uri[len("file://"):]
-    return uri + "?mode=ro"
+    # A file that does not exist counts as an empty database once opened as
+    # immutable, so that case is left to read-only access, which reports it
+    # and creates nothing.
+    settled = absolute.exists() and _journal_beside(absolute) is None
+    return uri + ("?immutable=1" if settled else "?mode=ro")
 
 
 def read_table(path, read_mode: str = "text") -> "pd.DataFrame":
@@ -414,15 +433,32 @@ def read_table(path, read_mode: str = "text") -> "pd.DataFrame":
     if ext in (".jsonl", ".ndjson"):
         return pd.read_json(p, lines=True)
     if ext in (".sqlite", ".sqlite3", ".db"):
-        # Never written to, so the input is left as found. A logged database
-        # is read through its log; SQLite may add a -shm index file beside it.
+        # Never written to, so the input is left as found. A database with a
+        # journal beside it is read through that journal.
         conn = sqlite3.connect(_read_only_uri(p), uri=True)
         try:
-            tables = pd.read_sql_query(
-                "SELECT name FROM sqlite_master WHERE type = 'table' "
-                "AND name NOT LIKE 'sqlite_%' ORDER BY name",
-                conn,
-            )["name"].tolist()
+            try:
+                tables = pd.read_sql_query(
+                    "SELECT name FROM sqlite_master WHERE type = 'table' "
+                    "AND name NOT LIKE 'sqlite_%' ORDER BY name",
+                    conn,
+                )["name"].tolist()
+            except pd.errors.DatabaseError as exc:
+                # pandas wraps the driver's error and keeps it as the cause.
+                journal = _journal_beside(p)
+                if (journal is not None and journal.name.endswith("-journal")
+                        and "readonly" in str(exc)):
+                    # A read-only connection refuses to roll back a journal a
+                    # crashed writer left behind; SQLite's own wording for
+                    # that does not say what the reader should do about it.
+                    raise ValueError(
+                        "SQLite input has an unfinished transaction journal beside "
+                        "it (%s): a writer crashed or is still writing. Rolling it "
+                        "back would rewrite the input, which data-master never "
+                        "does. Finish or discard that transaction with SQLite "
+                        "before analysing the file." % journal.name
+                    ) from (exc.__cause__ or exc)
+                raise
             if len(tables) != 1:
                 raise ValueError(
                     "SQLite input must contain exactly one user table; found %d (%s). "
