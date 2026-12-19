@@ -901,7 +901,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     result = {
         "title": ctx["title"],
-        "generated": datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"),
+        # Numeric offset for the same reason as the report: %Z is locale-bound.
+        "generated": datetime.now().astimezone().strftime("%Y-%m-%d %H:%M UTC%z"),
         "template": args.template,
         "verdict": "NOT SUBMISSION-READY" if blocking else "SUBMISSION-READY",
         "gates": gates,

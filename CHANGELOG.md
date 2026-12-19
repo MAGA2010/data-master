@@ -100,6 +100,10 @@ All notable changes are recorded here. The project follows semantic versioning.
   that does not exist is reported as such instead of as a database containing
   no tables, and UNC and extended-length paths still resolve
   (`tests/test_sqlite_input.py`).
+- Report and audit timestamps named the time zone in the generating machine's
+  language (`2026-12-18 20:47 太平洋标准时间(墨西哥)` on a Chinese-language
+  Windows), so the same run read differently from one computer to the next.
+  They now carry a numeric UTC offset.
 
 ## [0.3.0] - 2026-10-20
 

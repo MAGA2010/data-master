@@ -1819,7 +1819,9 @@ def load_context(raw: Optional[str], outdir: Path, title: str,
     ctx: Dict[str, Any] = {
         "title": title,
         "template": template,
-        "generated": datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"),
+        # A numeric offset reads the same on every system; %Z is whatever the
+        # generating machine's locale calls its zone.
+        "generated": datetime.now().astimezone().strftime("%Y-%m-%d %H:%M UTC%z"),
         "raw_path": Path(raw) if raw else None,
         "cleaned_path": cleaned_dir / "cleaned.csv",
         "report_path": outdir / "report.md",
